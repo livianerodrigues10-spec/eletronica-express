@@ -2,9 +2,11 @@
 
 Site de uma assistência técnica e loja de eletrônicos em Guaraciaba do Norte (CE).
 
+**Site no ar:** https://livianerodrigues10-spec.github.io/eletronica-express/
+
 ## O que o site faz
 - Apresenta os serviços de conserto
-- Monta o pedido de coleta e envia pelo WhatsApp
+- Agenda a busca do aparelho em casa e envia o pedido pelo WhatsApp
 - Lista produtos com filtros e carrinho de pedido
 - Se adapta a celular e computador
 
