@@ -10,6 +10,11 @@ Site de uma assistência técnica e loja de eletrônicos em Guaraciaba do Norte 
 - Lista produtos com filtros e carrinho de pedido
 - Se adapta a celular e computador
 
+## App "Meu Aparelho"
+Projeto de Liviane Rodrigues. O cliente acompanha o conserto e agenda a retirada; a loja controla fichas, clientes, caixa e estoque. Feito com HTML, CSS, JavaScript e Supabase.
+
+**App no ar:** https://livianerodrigues10-spec.github.io/eletronica-express/app/
+
 ## Tecnologias
 HTML, CSS e JavaScript.
 
