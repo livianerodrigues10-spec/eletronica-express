@@ -115,6 +115,7 @@ svg.ic{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;strok
 <button class="full">Pedir retirada</button>
 <p class="small">Usamos seus dados só para buscar e consertar o aparelho.</p>
 </form>
+<div id="pedido" aria-live="polite"></div>
 <a class="btn zap full" href="https://wa.me/5588981621685">Falar no WhatsApp</a>
 </div>
 
@@ -187,8 +188,13 @@ $('#fver').onsubmit=tentar(async()=>{
   $('#res').innerHTML=!f?'<div class="card red">Não encontrei. Confira o código e os 4 números.</div>':
   `<div class="card"><h3>${esc(f.aparelho)}</h3><p style="margin:6px 0;font-weight:700">${PASSO[f.status]}</p><div class="small">Código ${esc(f.codigo)} · previsão ${dia(f.previsao)}</div>${f.orcamento!=null?`<span class="tag">Orçamento ${reais(f.orcamento)}</span>`:''}<ol>${ET.map((e,i)=>`<li class="${i<f.status?'ok':i===f.status?'ok now':''}">${e}</li>`).join('')}</ol><a class="btn zap full" target="_blank" rel="noopener" href="${esc('https://wa.me/5588981621685?text='+encodeURIComponent(`Olá! Quero falar sobre o aparelho ${f.codigo}.`))}">${f.status===2?'Responder o orçamento':'Falar sobre este aparelho'}</a></div>`});
 $('#fcol').onsubmit=tentar(async()=>{
-  await req('/rest/v1/rpc/agendar_retirada',{method:'POST',body:{p_nome:$('#cn').value,p_telefone:fone($('#ct').value),p_endereco:$('#ce').value,p_aparelho:$('#ca').value,p_dia:$('#cd').value,p_periodo:$('#cp').value}});
-  $('#fcol').reset();aviso('Pedido enviado. Vamos confirmar pelo seu WhatsApp.')});
+  $('#pedido').innerHTML='';
+  const d={p_nome:$('#cn').value,p_telefone:fone($('#ct').value),p_endereco:$('#ce').value,p_aparelho:$('#ca').value,p_dia:$('#cd').value,p_periodo:$('#cp').value};
+  await req('/rest/v1/rpc/agendar_retirada',{method:'POST',body:d});
+  const m=`Olá! Pedi a retirada pelo app.\nNome: ${d.p_nome}\nAparelho: ${d.p_aparelho}\nEndereço: ${d.p_endereco}\nDia: ${dia(d.p_dia)} (${d.p_periodo})`;
+  $('#fcol').reset();
+  $('#pedido').innerHTML=`<div class="card"><h3>Pedido registrado</h3><p class="small">Falta um passo: toque no botão e envie a mensagem para a loja.</p><a class="btn zap full" href="${esc(zap('88981621685',m))}">Avisar a loja pelo WhatsApp</a></div>`;
+  aviso('Pedido salvo. Agora avise a loja pelo WhatsApp.')});
 
 $('#alternar').onclick=tentar(async()=>{
   if(!$('#loja').hidden){guardar(null);D=null;$('#painel').innerHTML='';mostrar('cliente')}
