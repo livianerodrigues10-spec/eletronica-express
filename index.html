@@ -360,6 +360,12 @@ footer a{color:var(--white)}
 </div></footer>
 <a class="fab" href="https://wa.me/5588981621685?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Eletr%C3%B4nica%20Express." rel="noopener" aria-label="Chamar no WhatsApp"><svg aria-hidden="true"><use href="#i-phone"/></svg></a>
 
+<style>
+/* Botões que abrem o WhatsApp em verde, para serem reconhecidos sem ler */
+.call,.fab,.fnum,.send{background:#128C4A}
+.call:hover,.fab:hover,.send:hover{background:#0E723C}
+.send[aria-disabled="true"]{background:#8FA3C8}
+</style>
 <script>
 (function(){
   var $=function(id){return document.getElementById(id)};
