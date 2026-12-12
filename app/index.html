@@ -22,6 +22,9 @@ button,.btn{cursor:pointer;display:inline-block;padding:12px 14px;border:2px sol
 .aps{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .ap{background:#fff;color:var(--a);border:0;padding:0;overflow:hidden;box-shadow:0 1px 4px #0f22501a}
 .ap img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#E3ECFB}.ap b{display:block;padding:10px}
+.vaga{display:flex;gap:10px;align-items:center;padding:11px 12px;border-radius:10px;margin-top:6px;border-left:8px solid;font-size:14px;color:#14213d}.vaga b{flex:0 0 46px}
+.livre{background:#E2F6E9;border-color:#1E9E55}.espera{background:#FFF4C2;border-color:#E0A800}.ocup{background:#FDE3E5;border-color:#D62839}
+.tag.espera,.tag.ocup{border-left:0;color:#14213d}.alerta{background:#FFF4C2;border:2px solid #E0A800;color:#14213d;width:100%;margin-bottom:12px}
 .small{font-size:13px;color:var(--t)}.red{color:var(--r);font-weight:700}
 .tag{display:inline-block;margin:8px 0;padding:4px 12px;border-radius:99px;background:#E3ECFB;font-weight:700;font-size:14px}
 .nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
@@ -244,6 +247,23 @@ const forma='<select name="forma" aria-label="Forma de pagamento"><option>Pix</o
 const campo=(n,r,x='')=>`<label>${r}<input name="${n}" ${x}></label>`;
 const vazio=t=>`<p class="small">${t}</p>`;
 
+const amanhaUtil=()=>{const d=new Date(hoje()+'T12:00');if(d.getDay()===0)d.setDate(d.getDate()+1);return d.toLocaleDateString('en-CA')};
+let diaAg=null;
+function vagas(){
+  const d=diaAg||(diaAg=amanhaUtil()),dom=new Date(d+'T12:00').getDay()===0;
+  const dodia=D.coletas.filter(c=>c.dia===d&&c.situacao!=='Cancelada'),sem=dodia.filter(c=>!c.hora).length;
+  return`<div class="card"><h3>Agenda</h3><input type="date" id="diaag" value="${d}" aria-label="Dia da agenda">
+  <p class="small">Verde: livre · Amarelo: aguardando você confirmar com o cliente · Vermelho: ocupado</p>`+
+  (dom?vazio('Domingo não tem retirada.'):HORAS.map(h=>{const c=dodia.find(x=>x.hora&&x.hora.slice(0,5)===h);
+    const[cl,t]=!c?['livre','Livre']:c.situacao==='Nova'?['espera','Aguardando: '+esc(c.nome)]:['ocup','Ocupado: '+esc(c.nome)];
+    return`<div class="vaga ${cl}"><b>${h}</b><span>${t}</span></div>`}).join(''))+
+  (sem?`<p class="small">${sem} pedido(s) deste dia sem horário marcado.</p>`:'')+'</div>'}
+function agenda(c){
+  if(!c.hora)return'';
+  const h=c.hora.slice(0,5).replace(':',''),dt=c.dia.replace(/-/g,''),fim=String(+h.slice(0,2)+1).padStart(2,'0')+h.slice(2);
+  const u='https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:'Retirada: '+c.aparelho+' - '+c.nome,dates:`${dt}T${h}00/${dt}T${fim}00`,ctz:'America/Fortaleza',location:c.endereco,details:'WhatsApp do cliente: '+c.telefone});
+  return`<a class="btn sec full" target="_blank" rel="noopener" href="${esc(u)}">Adicionar ao meu calendário</a>`}
+
 const TELAS={
 Fichas(){
   const ab=D.fichas.filter(f=>f.status<5);
@@ -256,9 +276,9 @@ Fichas(){
   <input id="busca" placeholder="Procurar por nome ou código" aria-label="Procurar ficha" value="${esc(busca)}"><div id="lista" style="margin-top:12px">${listaFichas()}</div>`},
 Retiradas(){
   const v=D.coletas.filter(c=>c.situacao==='Nova'||c.situacao==='Confirmada');
-  return v.map(c=>`<div class="card" data-id="${c.id}"><h3>${dia(c.dia)} · ${quando(c)}</h3><span class="tag">${c.situacao}</span><div><b>${esc(c.nome)}</b> · ${esc(c.telefone)}</div><div>${esc(c.aparelho)}</div><div class="small">${esc(c.endereco)}</div>
+  return vagas()+(v.map(c=>`<div class="card" data-id="${c.id}"><h3>${dia(c.dia)} · ${quando(c)}</h3><span class="tag ${c.situacao==='Nova'?'espera':'ocup'}">${c.situacao==='Nova'?'Aguardando confirmação':'Confirmada'}</span><div><b>${esc(c.nome)}</b> · ${esc(c.telefone)}</div><div>${esc(c.aparelho)}</div><div class="small">${esc(c.endereco)}</div>
   <div class="row"><a class="btn zap" target="_blank" rel="noopener" href="${esc(zap(c.telefone,`Olá, ${c.nome}! Aqui é da Eletrônica Express. Recebemos seu pedido de retirada para ${dia(c.dia)}, ${c.hora?'às '+quando(c):'no período da '+c.periodo.toLowerCase()}. Podemos confirmar?`))}">Chamar no WhatsApp</a>
-  ${c.situacao==='Nova'?'<button data-a="col" data-v="Confirmada">Confirmar</button>':'<button data-a="colficha">Já busquei: criar ficha</button>'}<button class="sec" data-a="col" data-v="Cancelada">Cancelar</button></div></div>`).join('')||vazio('Nenhum pedido de retirada agora.')},
+  ${c.situacao==='Nova'?'<button data-a="col" data-v="Confirmada">Confirmar</button>':'<button data-a="colficha">Já busquei: criar ficha</button>'}<button class="sec" data-a="col" data-v="Cancelada">Cancelar</button></div>${agenda(c)}</div>`).join('')||vazio('Nenhum pedido de retirada agora.'))},
 Clientes(){
   const m=new Map();for(const f of D.fichas){const c=m.get(f.telefone)||{n:f.cliente,t:f.telefone,q:0,d:0};c.q++;c.d+=f.status>=4?falta(f):0;m.set(f.telefone,c)}
   return nums([[m.size,'clientes'],[D.fichas.length,'aparelhos'],[[...m.values()].filter(c=>c.q>1).length,'voltaram']])+
@@ -296,7 +316,17 @@ function saldo(){const m=hoje().slice(0,7),t=D.entradas.filter(e=>!e.cancelado&&
 function desenhar(){saldo();
   const n=D.coletas.filter(c=>c.situacao==='Nova').length;
   $('#abas').innerHTML=Object.keys(TELAS).map(k=>`<button type="button" data-aba="${k}" aria-pressed="${k===aba}"><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONES[k]}</svg></i>${k}${k==='Retiradas'&&n?` (${n})`:''}</button>`).join('');
-  $('#painel').innerHTML=TELAS[aba]()}
+  $('#painel').innerHTML=(n&&aba!=='Retiradas'?`<button type="button" class="alerta" data-ver>${n} pedido(s) de retirada aguardando. Toque para ver.</button>`:'')+TELAS[aba]()}
+$('#painel').addEventListener('click',e=>{if(e.target.closest('[data-ver]')){aba='Retiradas';const c=D.coletas.find(x=>x.situacao==='Nova');if(c)diaAg=c.dia;desenhar()}});
+$('#painel').addEventListener('change',e=>{if(e.target.id==='diaag'&&e.target.value){diaAg=e.target.value;desenhar()}});
+setInterval(async()=>{
+  const ocupada=()=>$('#loja').hidden||!D||document.hidden||$('#painel details[open]')||document.activeElement?.matches('input,select');
+  if(ocupada())return;
+  const antes=new Set(D.coletas.map(c=>c.id));
+  try{await carregar()}catch(e){return}
+  if(ocupada())return;
+  const y=scrollY;desenhar();scrollTo(0,y);
+  if(D.coletas.some(c=>!antes.has(c.id)&&c.situacao==='Nova'))aviso('Novo pedido de retirada!')},60000);
 const gravar=async(tab,body,id)=>{await req('/rest/v1/'+tab+(id?'?id=eq.'+id:''),{method:id?'PATCH':'POST',body,extra:{Prefer:'return=minimal'}})};
 async function pronto(m){await carregar();desenhar();aviso(m)}
 $('#abas').onclick=tentar(async e=>{const b=e.target.closest('[data-aba]');if(!b)return;aba=b.dataset.aba;await carregar();desenhar()});
