@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eletrônica Express</title>
+<meta name="description" content="Assistência técnica e loja de eletrônicos em Guaraciaba do Norte, CE. Retirada e entrega em casa, orçamento sem custo, fontes, cabos, microfones e peças.">
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Layout: topo azul-marinho com logo, hero com foto da fachada cercada de ícones flutuantes, faixas claras alternadas, formulários em cartões, rodapé azul-marinho. */
+:root{--navy:#082B70;--blue:#0878F9;--red:#F5222D;--yellow:#FFD600;--white:#fff;--ice:#F1F6FE;--ink:#0B1E45;--muted:#4D5F82;--line:#D8E3F5;
+--display:'Barlow Condensed','Arial Narrow',sans-serif;--body:'Plus Jakarta Sans',system-ui,sans-serif;color-scheme:light}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:var(--white);color:var(--ink);font:16px/1.65 var(--body)}
+h1,h2,h3{margin:0;text-wrap:balance;font-family:var(--display);line-height:1}
+a{color:var(--blue)}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path fill="currentColor" d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.02-.24c1.12.37 2.33.57 3.57.57a1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.45.57 3.57a1 1 0 01-.25 1.02l-2.2 2.2z"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24"><path fill="currentColor" d="M13 2L4 14h6l-1 8 9-12h-6z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a7 7 0 00-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 00-7-7zm0 9.5A2.5 2.5 0 1112 6.5a2.5 2.5 0 010 5z"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 100 20 10 10 0 000-20zm1 5v5.4l4 2.3-.8 1.3L11 13V7z"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><path fill="currentColor" d="M7 2v2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V6a2 2 0 00-2-2h-2V2h-2v2H9V2zM5 9h14v11H5z"/></symbol>
+  <!-- Ícones de linha, viewBox 64 -->
+  <symbol id="f-tv" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="12" width="52" height="34" rx="5"/><path d="M22 54h20M32 46v8"/></g><path d="M35 17L24 32h8l-3 11 12-16h-8z" fill="currentColor"/></symbol>
+  <symbol id="f-speaker" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 25h10l14-11v36L20 39H10z"/><path d="M42 24a11 11 0 010 16M48 17a20 20 0 010 30"/></g></symbol>
+  <symbol id="f-radio" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="22" width="52" height="30" rx="5"/><path d="M14 22L44 10"/><circle cx="22" cy="38" r="8"/><path d="M38 33h12M38 41h12"/></g></symbol>
+  <symbol id="f-micro" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="14" width="52" height="36" rx="5"/><rect x="12" y="20" width="28" height="24" rx="3"/><path d="M48 24h4M48 32h4M48 40h4"/></g></symbol>
+  <symbol id="f-box" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="6" width="36" height="52" rx="5"/><circle cx="32" cy="22" r="6"/><circle cx="32" cy="42" r="9"/></g></symbol>
+  <symbol id="f-plug" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="14" y="16" width="30" height="36" rx="6"/><path d="M22 16V6M36 16V6M44 34h14"/></g><path d="M31 24l-8 12h6l-2 10 9-13h-6z" fill="currentColor"/></symbol>
+  <symbol id="f-mic" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="23" y="6" width="18" height="30" rx="9"/><path d="M14 30a18 18 0 0036 0M32 48v10M22 58h20"/></g></symbol>
+  <symbol id="f-cable" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="26" width="12" height="12" rx="2"/><rect x="48" y="26" width="12" height="12" rx="2"/><path d="M16 32c8 0 8-14 16-14s8 28 16 28"/></g></symbol>
+  <symbol id="f-fan" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><circle cx="32" cy="30" r="4"/><path d="M32 26c-2-10 2-18 8-18 6 0 6 10-2 14M36 32c10 0 18 5 16 11-2 6-10 2-14-6M30 34c-6 8-8 17-2 18 6 1 8-8 4-16M28 30c-10-2-17-8-14-13 3-5 11 1 14 9"/><path d="M26 58h12"/></g></symbol>
+  <symbol id="f-fryer" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M10 18a22 12 0 0144 0v30a8 8 0 01-8 8H18a8 8 0 01-8-8z"/><path d="M10 28h44"/><rect x="22" y="36" width="20" height="10" rx="3"/></g></symbol>
+  <symbol id="f-chip" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="16" y="16" width="32" height="32" rx="4"/><path d="M24 8v8M32 8v8M40 8v8M24 48v8M32 48v8M40 48v8M8 24h8M8 32h8M8 40h8M48 24h8M48 32h8M48 40h8"/></g></symbol>
+  <symbol id="f-led" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 34V22a12 12 0 0124 0v12z"/><path d="M14 34h36M26 34v14M38 34v14M26 56h12"/></g></symbol>
+</svg>
+
+<style>
+header.top{position:sticky;top:0;z-index:20;background:var(--navy);box-shadow:0 2px 0 #0878F9}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--white)}
+.logo img{display:block;width:52px;height:52px;border-radius:50%}
+.logo .nm{font:italic 800 25px/1 var(--display);text-transform:uppercase;letter-spacing:.02em}
+.logo small{display:block;font:700 9.5px/1 var(--body);font-style:normal;letter-spacing:.2em;color:#9CC6FF;margin-top:4px}
+.mb{display:none;width:44px;height:44px;border:2px solid #7FA6E6;border-radius:12px;background:none;color:var(--white);cursor:pointer;place-items:center}
+.mb svg{width:22px;height:22px}
+nav.main{display:flex;gap:26px}
+nav.main a{color:#DCE9FF;text-decoration:none;font-weight:600;font-size:15px}
+nav.main a:hover{color:var(--white)}
+.call{display:inline-flex;align-items:center;gap:8px;background:var(--red);color:var(--white);text-decoration:none;font-weight:700;padding:10px 16px;border-radius:999px;white-space:nowrap}
+.call svg{width:18px;height:18px}
+.call:hover{background:#d91520}
+@media (max-width:900px){.mb{display:grid}nav.main{display:none;position:absolute;top:72px;left:0;right:0;background:var(--navy);flex-direction:column;gap:0;padding:8px 20px 16px;border-bottom:3px solid var(--blue)}nav.main.open{display:flex}nav.main a{padding:12px 0;border-bottom:1px solid #1d4590;font-size:17px}header.top .wrap{position:relative}.call{margin-left:auto}}
+@media (max-width:440px){.call span.t{display:none}.call{padding:12px}.logo .nm{font-size:20px}.logo img{width:44px;height:44px}}
+</style>
+<header class="top"><div class="wrap">
+  <a class="logo" href="#inicio" aria-label="Eletrônica Express, consertos e vendas">
+    <img src="img/logo.png" alt="Logo da Eletrônica Express" width="52" height="52">
+    <span class="nm">Eletrônica Express<small>CONSERTOS E VENDAS</small></span>
+  </a>
+  <nav class="main" id="nav" aria-label="Principal"><a href="#servicos">Serviços</a><a href="#coleta">Agendar coleta</a><a href="#loja">Loja</a><a href="#fotos">Fotos</a><a href="#contato">Contato</a></nav>
+  <button class="mb" id="mb" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></button>
+  <a class="call" href="https://wa.me/5588981621685?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Eletr%C3%B4nica%20Express." rel="noopener"><svg aria-hidden="true"><use href="#i-phone"/></svg><span class="t">(88) 98162-1685</span></a>
+</div></header>
+
+<style>
+.hero{background:linear-gradient(160deg,#082B70 0%,#0B3A93 60%,#0A4FBF 100%);color:var(--white);position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:
+ linear-gradient(#ffffff0d 1px,transparent 1px) 0 0/48px 48px,linear-gradient(90deg,#ffffff0d 1px,transparent 1px) 0 0/48px 48px;pointer-events:none}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1fr 1.05fr;gap:40px;align-items:center;padding-top:64px;padding-bottom:72px}
+.kicker{display:inline-flex;align-items:center;gap:8px;font:600 13px var(--body);letter-spacing:.08em;text-transform:uppercase;color:#9CC6FF}
+.kicker::before{content:"";width:28px;height:2px;background:var(--red)}
+.hero h1{font-size:clamp(46px,8vw,86px);font-weight:800;font-style:italic;text-transform:uppercase;margin:16px 0 18px}
+.hero h1 em{font-style:normal;color:var(--red);background:var(--white);padding:0 .12em;display:inline-block;transform:skew(-6deg)}
+.hero p{font-size:19px;color:#D6E5FF;max-width:46ch;margin:0 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;font-family:var(--body);font-size:16px}
+.btn svg{width:20px;height:20px}
+.btn.r{background:var(--red);color:var(--white)}.btn.r:hover{background:#d91520}
+.btn.o{border-color:#7FA6E6;color:var(--white)}.btn.o:hover{border-color:var(--white)}
+.stage{position:relative;min-height:460px}
+.bento{position:absolute;inset:7% 5% 7% 9%;display:grid;grid-template-columns:1.1fr 1fr;grid-template-rows:1fr 1fr;gap:12px}
+.bento figure{margin:0;position:relative;border-radius:18px;overflow:hidden;border:3px solid var(--white);box-shadow:0 22px 44px #00103a77;background:#0a2f78}
+.bento img{width:100%;height:100%;object-fit:cover;display:block}
+.bento .b1{grid-row:1/3}.bento .b1 img{object-position:50% 6%}
+.bento .b2 img{object-position:50% 38%}.bento .b3 img{object-position:50% 58%}
+.bento figcaption{position:absolute;left:10px;bottom:10px;padding:4px 11px;border-radius:999px;background:#082B70e6;color:var(--white);font:700 11px var(--body);letter-spacing:.08em;text-transform:uppercase}
+/* ícones flutuantes: .fl posiciona e reage ao mouse, .fl-in flutua, .fl-ic reage ao passar o cursor */
+.fl{position:absolute;transform:translate(calc(var(--mx,0)*var(--d,10)*1px),calc(var(--my,0)*var(--d,10)*1px));transition:transform .25s ease-out}
+.fl-in{animation:bob var(--t,5s) ease-in-out infinite;animation-delay:var(--dl,0s)}
+.fl-ic{width:var(--s,72px);height:var(--s,72px);border-radius:50%;display:grid;place-items:center;background:var(--white);color:var(--navy);box-shadow:0 10px 24px #00103a66;cursor:pointer;transition:transform .35s cubic-bezier(.3,1.7,.5,1),background .2s,color .2s}
+.fl-ic svg{width:56%;height:56%}
+.fl-ic:hover,.fl-ic:focus-visible{transform:scale(1.25) rotate(-10deg);background:var(--blue);color:var(--white)}
+.fl.b .fl-ic{background:var(--blue);color:var(--white)}
+.fl.b .fl-ic:hover{background:var(--white);color:var(--blue)}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+@media (max-width:900px){.hero .wrap{grid-template-columns:1fr;padding-top:44px;padding-bottom:56px}.stage{min-height:400px}}
+@media (max-width:480px){.fl-ic{width:calc(var(--s,72px)*.78);height:calc(var(--s,72px)*.78)}}
+</style>
+<section class="hero" id="inicio"><div class="wrap">
+  <div>
+    <span class="kicker">Guaraciaba do Norte, CE</span>
+    <h1>Quebrou? <em>Express</em> resolve.</h1>
+    <p>A gente busca seu aparelho em casa, faz o orçamento sem custo e devolve consertado. E na loja você encontra fontes, cabos, microfones e peças.</p>
+    <div class="btns">
+      <a class="btn r" href="#coleta"><svg aria-hidden="true"><use href="#i-cal"/></svg>Agendar coleta</a>
+      <a class="btn o" href="#loja">Ver a loja</a>
+    </div>
+  </div>
+  <div class="stage" id="stage">
+    <div class="bento">
+      <figure class="b1"><img src="img/fachada.jpg" alt="Fachada da Eletrônica Express na Av. Ten. Matias" width="800" height="1090"><figcaption>Fachada</figcaption></figure>
+      <figure class="b2"><img src="img/vitrine.jpg" alt="Vitrine com fontes, carregadores e acessórios" width="720" height="1186"><figcaption>Vitrine</figcaption></figure>
+      <figure class="b3"><img src="img/loja.jpg" alt="Interior da loja" width="720" height="1186"><figcaption>Loja</figcaption></figure>
+    </div>
+    <div class="fl" style="--d:14;left:0;top:2%"><div class="fl-in" style="--t:5s"><div class="fl-ic" tabindex="0" style="--s:78px" title="Televisores"><svg aria-hidden="true"><use href="#f-tv"/></svg></div></div></div>
+    <div class="fl b" style="--d:-10;right:2%;top:0"><div class="fl-in" style="--t:6s;--dl:-1s"><div class="fl-ic" tabindex="0" style="--s:66px" title="Som e microfones"><svg aria-hidden="true"><use href="#f-mic"/></svg></div></div></div>
+    <div class="fl b" style="--d:18;left:-1%;bottom:14%"><div class="fl-in" style="--t:5.5s;--dl:-2s"><div class="fl-ic" tabindex="0" style="--s:62px" title="Fontes"><svg aria-hidden="true"><use href="#f-plug"/></svg></div></div></div>
+    <div class="fl" style="--d:-16;right:0;bottom:6%"><div class="fl-in" style="--t:4.6s;--dl:-.5s"><div class="fl-ic" tabindex="0" style="--s:74px" title="Caixas de som"><svg aria-hidden="true"><use href="#f-speaker"/></svg></div></div></div>
+    <div class="fl b" style="--d:8;left:40%;top:-6%"><div class="fl-in" style="--t:6.4s;--dl:-3s"><div class="fl-ic" tabindex="0" style="--s:56px" title="Cabos"><svg aria-hidden="true"><use href="#f-cable"/></svg></div></div></div>
+    <div class="fl" style="--d:-8;left:44%;bottom:-4%"><div class="fl-in" style="--t:5.2s;--dl:-1.6s"><div class="fl-ic" tabindex="0" style="--s:58px" title="Peças"><svg aria-hidden="true"><use href="#f-chip"/></svg></div></div></div>
+  </div>
+</div></section>
+
+<style>
+.perks{background:var(--ice);border-bottom:1px solid var(--line)}
+.perks .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.perk{padding:22px 20px;display:flex;gap:14px;align-items:flex-start;border-right:1px solid var(--line)}
+.perk:last-child{border-right:0}
+.perk .ic{flex:none;width:42px;height:42px;border-radius:12px;background:var(--navy);color:var(--white);display:grid;place-items:center;transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
+.perk:hover .ic{transform:rotate(-8deg) scale(1.12);background:var(--blue)}
+.perk .ic svg{width:21px;height:21px}
+.perk b{display:block;font:700 20px/1.1 var(--display);text-transform:uppercase;color:var(--navy)}
+.perk span{font-size:14px;color:var(--muted)}
+@media (max-width:620px){.perk{border-right:0;border-bottom:1px solid var(--line)}.perk:last-child{border-bottom:0}}
+</style>
+<section class="perks" aria-label="Diferenciais"><div class="wrap">
+  <div class="perk"><div class="ic"><svg aria-hidden="true"><use href="#i-pin"/></svg></div><div><b>Retirada gratuita</b><span>Buscamos e entregamos. Consulte a área de atendimento.</span></div></div>
+  <div class="perk"><div class="ic"><svg aria-hidden="true"><use href="#i-bolt"/></svg></div><div><b>Orçamento sem custo</b><span>Você só decide depois de saber o valor.</span></div></div>
+  <div class="perk"><div class="ic"><svg aria-hidden="true"><use href="#i-clock"/></svg></div><div><b>Seg a sex, 8h às 18h</b><span>Sábado até as 14h.</span></div></div>
+</div></section>
+
+<style>
+section.blk{padding:72px 0}
+.alt{background:var(--ice)}
+.hd{margin-bottom:32px}
+.hd .kicker{color:var(--blue)}
+.hd h2{font:italic 800 clamp(34px,5vw,50px)/1 var(--display);text-transform:uppercase;color:var(--navy);margin-top:10px}
+.hd p{color:var(--muted);margin:10px 0 0;max-width:58ch}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.sv{border:1px solid var(--line);border-radius:16px;padding:26px;background:var(--white);transition:transform .25s,box-shadow .25s}
+.sv:hover{transform:translateY(-4px);box-shadow:0 14px 30px #082B701a}
+.sv .ico{width:64px;height:64px;border-radius:16px;background:var(--navy);color:var(--white);display:grid;place-items:center;margin-bottom:14px;transition:transform .35s cubic-bezier(.3,1.7,.5,1),background .2s}
+.sv:hover .ico{transform:rotate(-8deg) scale(1.1);background:var(--blue)}
+.sv .ico svg{width:36px;height:36px}
+.sv h3{font-size:30px;font-weight:800;text-transform:uppercase;color:var(--navy);margin-bottom:8px}
+.sv p{margin:0;color:var(--muted);font-size:15px}
+</style>
+<section class="blk" id="servicos"><div class="wrap">
+  <div class="hd"><span class="kicker">O que consertamos</span><h2>Seu aparelho volta funcionando</h2><p>Diagnóstico antes de qualquer troca de peça. Você aprova o orçamento primeiro.</p></div>
+  <div class="svc">
+    <article class="sv"><div class="ico"><svg aria-hidden="true"><use href="#f-tv"/></svg></div><h3>Televisores</h3><p>Não liga, tela escura, sem imagem ou sem som. Fonte, placa e backlight.</p></article>
+    <article class="sv"><div class="ico"><svg aria-hidden="true"><use href="#f-fan"/></svg></div><h3>Ventiladores</h3><p>Fraco, barulhento ou parado. Capacitor, motor e controle de velocidade.</p></article>
+    <article class="sv"><div class="ico"><svg aria-hidden="true"><use href="#f-fryer"/></svg></div><h3>Air fryer</h3><p>Não esquenta, não liga ou desarma. Resistência, termostato e placa.</p></article>
+    <article class="sv"><div class="ico"><svg aria-hidden="true"><use href="#f-box"/></svg></div><h3>Som e outros</h3><p>Caixas de som, rádios, micro-ondas e mais. Mande uma foto e a gente avalia.</p></article>
+  </div>
+</div></section>
+
+<style>
+.card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:0 10px 30px #082B7010}
+.coleta{position:relative;overflow:hidden}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:32px;align-items:start}
+@media (max-width:860px){.cgrid{grid-template-columns:1fr}}
+label{display:block;font-size:13px;font-weight:700;color:var(--navy);margin:14px 0 5px}
+input,select,textarea{width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--white);color:var(--ink);font:500 16px var(--body)}
+textarea{min-height:92px;resize:vertical}
+input:focus,select:focus,textarea:focus{border-color:var(--blue);outline:none;box-shadow:0 0 0 3px #0878F933}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:480px){.r2{grid-template-columns:1fr}}
+.err{color:#B3121B;font-size:14px;font-weight:600;margin:12px 0 0;min-height:20px}
+.send{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:14px;background:var(--red);color:var(--white);text-decoration:none;font-weight:700;font-size:17px;padding:15px 20px;border-radius:999px}
+.send:hover{background:#d91520}
+.send svg{width:22px;height:22px}
+.send[aria-disabled="true"]{background:#8FA3C8}
+.pv{background:var(--ice);border-left:5px solid var(--blue);border-radius:0 12px 12px 0;padding:16px 18px;white-space:pre-wrap;font-size:14.5px;color:var(--ink);min-height:200px}
+.pvh{font:700 22px var(--display);text-transform:uppercase;color:var(--navy);margin-bottom:10px;letter-spacing:.02em}
+.small{font-size:13px;color:var(--muted);margin:10px 0 0}
+
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:18px;margin:0 0 32px;counter-reset:s}
+.st{position:relative;padding:4px 0 0}
+.st::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--navy);color:var(--white);font:italic 800 22px var(--display);margin-bottom:10px}
+.st b{display:block;font:italic 800 24px/1.05 var(--display);text-transform:uppercase;color:var(--navy);margin-bottom:4px}
+.st span{font-size:14.5px;color:var(--muted)}
+</style>
+<section class="blk alt coleta" id="coleta"><div class="wrap">
+  <div class="hd"><span class="kicker">Retirada em casa</span><h2>Agende a coleta</h2><p>Preencha, confira a mensagem e envie no WhatsApp. A gente confirma o horário com você.</p></div>
+  <div class="steps">
+    <div class="st"><b>Você agenda</b><span>Preencha o formulário e envie no WhatsApp.</span></div>
+    <div class="st"><b>A gente busca</b><span>Combinamos o horário e retiramos o aparelho em casa.</span></div>
+    <div class="st"><b>Orçamento</b><span>Diagnóstico na bancada e valor enviado antes de consertar.</span></div>
+    <div class="st"><b>Entrega</b><span>Aprovou, consertamos e levamos de volta funcionando.</span></div>
+  </div>
+  <div class="cgrid">
+    <form class="card" id="fcol" novalidate autocomplete="off">
+      <label for="c-nome">Seu nome</label><input id="c-nome" maxlength="60" placeholder="Nome e sobrenome">
+      <div class="r2">
+        <div><label for="c-ap">Qual aparelho</label>
+          <select id="c-ap"><option value="">Escolha</option><option>Televisor</option><option>Ventilador</option><option>Air fryer</option><option>Caixa de som</option><option>Rádio</option><option>Micro-ondas</option><option>Outro</option></select></div>
+        <div><label for="c-marca">Marca e modelo (opcional)</label><input id="c-marca" maxlength="60" placeholder="Ex.: Samsung 43 polegadas"></div>
+      </div>
+      <label for="c-def">Qual o defeito</label><textarea id="c-def" maxlength="300" placeholder="Ex.: liga mas não aparece imagem"></textarea>
+      <div class="r2">
+        <div><label for="c-dia">Dia da coleta</label><input type="date" id="c-dia"></div>
+        <div><label for="c-hr">Horário</label><select id="c-hr"></select></div>
+      </div>
+      <label for="c-end">Endereço e bairro</label><input id="c-end" maxlength="120" placeholder="Rua, número e bairro">
+      <p class="err" id="c-err" role="alert"></p>
+      <a class="send" id="c-send" href="#" rel="noopener" aria-disabled="true"><svg aria-hidden="true"><use href="#i-phone"/></svg>Enviar agendamento no WhatsApp</a>
+      <p class="small">Não atendemos aos domingos. Sábado até as 14h. O horário só vale depois da nossa confirmação.</p>
+    </form>
+    <div>
+      <div class="pvh">Mensagem que será enviada</div>
+      <div class="pv" id="c-pv"></div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.filters button{font:700 15px var(--body);padding:9px 18px;border-radius:999px;border:2px solid var(--navy);background:var(--white);color:var(--navy);cursor:pointer;transition:transform .2s}
+.filters button:hover{transform:translateY(-2px)}
+.filters button[aria-pressed="true"]{background:var(--navy);color:var(--white)}
+.filters.v button{border-color:var(--blue);color:var(--blue)}
+.filters.v button[aria-pressed="true"]{background:var(--blue);color:var(--white)}
+.lg{display:grid;grid-template-columns:1fr 340px;gap:26px;align-items:start;margin-top:22px}
+@media (max-width:960px){.lg{grid-template-columns:1fr}}
+.prods{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:16px}
+.pr{border:1px solid var(--line);border-radius:16px;padding:16px;background:var(--white);display:flex;flex-direction:column;gap:8px;transition:transform .25s,box-shadow .25s}
+.pr:hover{transform:translateY(-4px);box-shadow:0 14px 28px #082B7018}
+.pr[hidden]{display:none}
+.pr .pic{background:var(--ice);border-radius:12px;height:110px;display:grid;place-items:center;color:var(--navy);position:relative}
+.pr .pic svg{width:56px;height:56px;transition:transform .35s cubic-bezier(.3,1.7,.5,1)}
+.pr:hover .pic svg{transform:scale(1.18) rotate(-8deg);color:var(--blue)}
+.brand{position:absolute;top:8px;right:8px;font:700 11px/1 var(--body);letter-spacing:.06em;text-transform:uppercase;background:var(--white);color:var(--navy);border:1px solid var(--line);padding:5px 8px;border-radius:999px}
+.pr .pic.ph{display:block;height:170px;padding:8px;background:#fff;border:1px solid var(--line);overflow:hidden}
+.pr .pic img{display:block;width:100%;height:100%;object-fit:contain;border-radius:8px}
+.tagv{position:absolute;top:8px;left:8px;font:800 16px/1 var(--display);background:var(--navy);color:var(--white);padding:3px 9px;border-radius:7px}
+.pr h3{font-size:22px;font-weight:700;text-transform:uppercase;color:var(--navy)}
+.pr p{margin:0;font-size:13.5px;color:var(--muted);flex:1}
+.vz{font:700 12px var(--body);letter-spacing:.04em;color:var(--blue);display:flex;align-items:center;gap:6px}
+.vz svg{width:14px;height:14px}
+.add{display:flex;gap:8px;align-items:center}
+.qty{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:999px;overflow:hidden}
+.qty button{width:32px;height:36px;border:0;background:var(--white);color:var(--navy);font:700 18px var(--body);cursor:pointer}
+.qty button:hover{background:var(--ice)}
+.qty output{min-width:26px;text-align:center;font-weight:700}
+.add .ab{flex:1;border:0;background:var(--blue);color:var(--white);font:700 14px var(--body);padding:10px 8px;border-radius:999px;cursor:pointer}
+.add .ab:hover{background:var(--navy)}
+.cart{position:sticky;top:90px}
+.cart h3{font-size:26px;font-weight:800;text-transform:uppercase;color:var(--navy);margin-bottom:10px}
+.cl{list-style:none;margin:0 0 6px;padding:0}
+.cl li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.cl button{border:0;background:none;color:var(--red);font-weight:700;cursor:pointer;font-size:13px}
+.empty{color:var(--muted);font-size:14px;margin:0 0 6px}
+.tip{margin-top:26px;padding:18px 20px;border-left:5px solid var(--blue);background:var(--ice);border-radius:0 12px 12px 0}
+.tip b{color:var(--navy)}
+.radios{display:flex;gap:16px;flex-wrap:wrap;margin-top:6px}
+.radios label{display:flex;align-items:center;gap:6px;margin:0;font-weight:600;color:var(--ink)}
+.radios input{width:auto}
+</style>
+<section class="blk" id="loja"><div class="wrap">
+  <div class="hd"><span class="kicker">Loja</span><h2>Fontes, cabos, microfones e peças</h2><p>Monte seu pedido e envie pronto no WhatsApp. O valor de cada item você recebe no WhatsApp, junto com a disponibilidade.</p></div>
+  <div class="filters" id="fcat" role="group" aria-label="Categoria">
+    <button type="button" data-c="all" aria-pressed="true">Tudo</button>
+    <button type="button" data-c="fonte" aria-pressed="false">Fontes e carregadores</button>
+    <button type="button" data-c="cabo" aria-pressed="false">Cabos</button>
+    <button type="button" data-c="mic" aria-pressed="false">Microfones</button>
+    <button type="button" data-c="peca" aria-pressed="false">Peças de reparo</button>
+  </div>
+  <div class="filters v" id="fvolt" role="group" aria-label="Tensão da fonte">
+    <button type="button" data-v="all" aria-pressed="true">Qualquer tensão</button>
+    <button type="button" data-v="5" aria-pressed="false">5 V</button>
+    <button type="button" data-v="9" aria-pressed="false">9 V</button>
+    <button type="button" data-v="12" aria-pressed="false">12 V</button>
+  </div>
+  <div class="lg">
+    <div class="prods" id="prods"></div>
+    <aside class="card cart" aria-label="Seu pedido">
+      <h3>Seu pedido</h3>
+      <p class="empty" id="cempty">Nenhum item ainda. Toque em Adicionar nos produtos.</p>
+      <ul class="cl" id="clist"></ul>
+      <label for="p-nome">Seu nome</label><input id="p-nome" maxlength="60" placeholder="Nome">
+      <div class="radios" role="radiogroup" aria-label="Como receber">
+        <label><input type="radio" name="ent" value="retirar" checked>Retirar na loja</label>
+        <label><input type="radio" name="ent" value="entrega">Receber em casa</label>
+      </div>
+      <div id="p-endw" hidden><label for="p-end">Endereço e bairro</label><input id="p-end" maxlength="120" placeholder="Rua, número e bairro"></div>
+      <p class="err" id="p-err" role="alert"></p>
+      <a class="send" id="p-send" href="#" rel="noopener" aria-disabled="true"><svg aria-hidden="true"><use href="#i-phone"/></svg>Enviar pedido no WhatsApp</a>
+    </aside>
+  </div>
+  <p class="tip"><b>Como escolher uma fonte sem errar:</b> ela precisa ter a mesma tensão (V) do aparelho e corrente (A) igual ou maior. Tire uma foto da etiqueta do aparelho e mande no WhatsApp que a gente confere.</p>
+</div></section>
+
+<style>
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.gal figure{margin:0;border-radius:16px;overflow:hidden;position:relative;aspect-ratio:3/4;background:#cfd9ea}
+.gal img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.gal figure:hover img{transform:scale(1.06)}
+.gal figcaption{position:absolute;left:0;right:0;bottom:0;padding:34px 16px 14px;background:linear-gradient(transparent,#082B70ee);color:var(--white);font-weight:600;font-size:14px}
+.gh{margin:36px 0 16px;font:800 28px var(--display);text-transform:uppercase;color:var(--navy)}
+</style>
+<section class="blk alt" id="fotos"><div class="wrap">
+  <div class="hd"><span class="kicker">Conheça a loja</span><h2>Fotos reais</h2></div>
+  <div class="gal">
+    <figure><img src="img/loja.jpg" alt="Interior da loja com prateleiras de acessórios" loading="lazy"><figcaption>Dentro da loja</figcaption></figure>
+    <figure><img src="img/vitrine.jpg" alt="Vitrine com carregadores, fontes e acessórios" loading="lazy"><figcaption>Vitrine de acessórios</figcaption></figure>
+    <figure><img src="img/fachada.jpg" alt="Fachada da Eletrônica Express" loading="lazy"><figcaption>Fachada na Av. Ten. Matias</figcaption></figure>
+  </div>
+  <h3 class="gh">Na bancada</h3>
+  <div class="gal">
+    <figure><img src="img/backlight-1.jpg" alt="Painel de televisor aberto mostrando as tiras de LED do backlight" loading="lazy"><figcaption>TV aberta: backlight</figcaption></figure>
+    <figure><img src="img/backlight-2.jpg" alt="Painel de televisor com os LEDs do backlight expostos" loading="lazy"><figcaption>Revisão dos LEDs</figcaption></figure>
+    <figure><img src="img/bancada-placa.jpg" alt="Placa eletrônica de um aparelho de som sendo segurada na mão" loading="lazy"><figcaption>Placa de aparelho de som</figcaption></figure>
+  </div>
+</div></section>
+
+<style>
+footer{background:var(--navy);color:var(--white);padding:64px 0 28px}
+footer .wrap{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:36px}
+footer .flogo{display:block;width:72px;height:72px;border-radius:50%;margin-bottom:14px}
+footer h2{font:italic 800 clamp(34px,5vw,48px)/1 var(--display);text-transform:uppercase}
+footer h2 em{font-style:normal;color:var(--red);background:var(--white);padding:0 .1em}
+footer h3{font:700 15px var(--body);letter-spacing:.1em;text-transform:uppercase;color:#9CC6FF;margin-bottom:10px}
+footer p{margin:0 0 8px;color:#D6E5FF}
+footer a{color:var(--white)}
+.fnum{display:inline-flex;align-items:center;gap:10px;margin-top:16px;background:var(--red);color:var(--white)!important;text-decoration:none;font:700 20px var(--body);padding:14px 24px;border-radius:999px}
+.fnum svg{width:22px;height:22px}
+.copy{grid-column:1/-1;border-top:1px solid #2A4F95;padding-top:18px;font-size:13px;color:#9CB8E6!important}
+@media (max-width:820px){footer .wrap{grid-template-columns:1fr}}
+.fab{position:fixed;right:16px;bottom:16px;z-index:30;width:60px;height:60px;border-radius:50%;background:var(--red);color:var(--white);display:grid;place-items:center;box-shadow:0 8px 22px #082B7077;text-decoration:none;animation:bob 3.2s ease-in-out infinite;transition:transform .3s cubic-bezier(.3,1.7,.5,1)}
+.fab svg{transition:transform .35s cubic-bezier(.3,1.7,.5,1)}.fab:hover svg{transform:scale(1.25) rotate(-12deg)}.fab:hover{background:#d91520}
+.fab svg{width:28px;height:28px}
+</style>
+<footer id="contato"><div class="wrap">
+  <div><img class="flogo" src="img/logo.png" alt="Logo da Eletrônica Express" width="72" height="72"><h2>Fale com a <em>Express</em></h2><a class="fnum" href="https://wa.me/5588981621685?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Eletr%C3%B4nica%20Express." rel="noopener"><svg aria-hidden="true"><use href="#i-phone"/></svg>(88) 98162-1685</a></div>
+  <div><h3>Loja</h3><p>Av. Ten. Matias, 365<br>Guaraciaba do Norte, CE<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Ten.+Matias,+365,+Guaraciaba+do+Norte,+CE" rel="noopener">Como chegar no Google Maps</a></p><h3 style="margin-top:18px">Horário</h3><p>Segunda a sexta, 8h às 18h<br>Sábado, 8h às 14h</p></div>
+  <div><h3>Redes</h3><p><a href="https://www.instagram.com/eletronica_express01" rel="noopener">Instagram @eletronica_express01</a></p></div>
+  <p class="copy">© Eletrônica Express. Consertos e vendas.</p>
+</div></footer>
+<a class="fab" href="https://wa.me/5588981621685?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Eletr%C3%B4nica%20Express." rel="noopener" aria-label="Chamar no WhatsApp"><svg aria-hidden="true"><use href="#i-phone"/></svg></a>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var NUM='5588981621685';
+  function wa(t){return 'https://wa.me/'+NUM+'?text='+encodeURIComponent(t)}
+
+  /* Menu no celular */
+  var mb=$('mb'),nav=$('nav');
+  mb.addEventListener('click',function(){var o=nav.classList.toggle('open');mb.setAttribute('aria-expanded',o?'true':'false')});
+  nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){nav.classList.remove('open');mb.setAttribute('aria-expanded','false')})});
+
+  /* Ícones flutuantes reagem ao mouse */
+  var stage=$('stage'),hero=document.getElementById('inicio');
+  if(window.matchMedia&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    hero.addEventListener('pointermove',function(e){
+      var r=hero.getBoundingClientRect();
+      var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      stage.style.setProperty('--mx',x.toFixed(3));stage.style.setProperty('--my',y.toFixed(3));
+    });
+    hero.addEventListener('pointerleave',function(){stage.style.setProperty('--mx',0);stage.style.setProperty('--my',0)});
+  }
+
+  /* ---------- Loja ---------- */
+  var P=[
+    {id:'f5a',c:'fonte',b:'Mancine',v:5,n:'Carregador USB de celular',d:'Para celulares, fones e caixas de som que carregam por cabo USB.',i:'f-plug'},
+    {id:'f5b',c:'fonte',b:'Mancine',v:5,n:'Fonte 5 V',d:'Para TV box, pequenos roteadores e acessórios alimentados por USB.',i:'f-plug'},
+    {id:'f9a',c:'fonte',b:'Mancine',v:9,n:'Fonte 9 V',d:'Para pedais, teclados e aparelhos de áudio que pedem 9 V.',i:'f-plug'},
+    {id:'f12a',c:'fonte',b:'Mancine',v:12,n:'Fonte 12 V para câmeras',d:'Para câmeras de segurança (CFTV) e gravadores de 12 V.',i:'f-plug'},
+    {id:'f12b',c:'fonte',b:'Mancine',v:12,n:'Fonte 12 V para LED e roteador',d:'Para fita de LED, roteadores e outros aparelhos de 12 V.',i:'f-plug'},
+    {id:'cm',c:'cabo',n:'Cabo de microfone',d:'Para microfones e instrumentos. Diga o tipo de conector no WhatsApp.',i:'f-cable'},
+    {id:'ca',c:'cabo',b:'Inova',n:'Cabo de áudio',d:'Cabos de áudio para caixas de som, TV e aparelhos de som.',i:'f-cable'},
+    {id:'cu',c:'cabo',b:'Inova',n:'Cabo de carga rápida iPhone',d:'Cabo de dados Lightning reforçado, com 2 metros. Consulte outros conectores.',i:'f-cable'},
+    {id:'mc',c:'mic',n:'Microfone com fio',d:'Para karaokê, eventos e gravação. Consulte os modelos.',i:'f-mic'},
+    {id:'ml',c:'mic',n:'Microfone de lapela',d:'Para vídeos e apresentações. Consulte os modelos.',i:'f-mic'},
+    {id:'pl',c:'peca',n:'Tira de LED para TV',d:'Reposição de backlight. Informe marca e polegadas da TV.',i:'f-led'},
+    {id:'ru',c:'peca',b:'Unisom',n:'Reparo de tweeter e driver',d:'Kits de reparo Unisom para tweeters, drivers e bobinas de alto-falante.',i:'f-chip'},
+    {id:'pc',c:'peca',n:'Capacitores e componentes',d:'Capacitores para ventilador, placas e fontes.',i:'f-chip'}
+  ];
+  var cart={},cat='all',volt='all';
+  var grid=$('prods');
+  P.forEach(function(p){
+    var a=document.createElement('article');a.className='pr';a.dataset.id=p.id;
+    a.innerHTML='<div class="pic'+(p.img?' ph':'')+'">'+(p.v?'<span class="tagv">'+p.v+' V</span>':'')+(p.b?'<span class="brand">'+p.b+'</span>':'')+(p.img?'<img src="'+p.img+'" alt="'+p.n+'" loading="lazy">':'<svg aria-hidden="true"><use href="#'+p.i+'"/></svg>')+'</div><h3>'+p.n+'</h3><p>'+p.d+'</p><span class="vz"><svg aria-hidden="true"><use href="#i-phone"/></svg>Valor no WhatsApp</span>'
+      +'<div class="add"><div class="qty"><button type="button" aria-label="Menos" data-a="-">&minus;</button><output>1</output><button type="button" aria-label="Mais" data-a="+">+</button></div><button type="button" class="ab">Adicionar</button></div>';
+    var out=a.querySelector('output'),q=1;
+    a.querySelectorAll('.qty button').forEach(function(b){b.addEventListener('click',function(){q=Math.max(1,Math.min(99,q+(b.dataset.a==='+'?1:-1)));out.textContent=q})});
+    var ab=a.querySelector('.ab');
+    ab.addEventListener('click',function(){
+      cart[p.id]=(cart[p.id]||0)+q;q=1;out.textContent=1;renderCart();
+      ab.textContent='Adicionado';setTimeout(function(){ab.textContent='Adicionar'},1100);
+    });
+    grid.appendChild(a);
+  });
+  function applyFilter(){
+    grid.querySelectorAll('.pr').forEach(function(el){
+      var p=P.filter(function(x){return x.id===el.dataset.id})[0];
+      var okc=cat==='all'||p.c===cat;
+      var okv=volt==='all'||p.v===+volt;
+      el.hidden=!(okc&&okv);
+    });
+  }
+  function press(group,btn){group.querySelectorAll('button').forEach(function(b){b.setAttribute('aria-pressed',b===btn?'true':'false')})}
+  var fcat=$('fcat'),fvolt=$('fvolt');
+  fcat.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){cat=b.dataset.c;press(fcat,b);applyFilter()})});
+  fvolt.querySelectorAll('button').forEach(function(b){b.addEventListener('click',function(){volt=b.dataset.v;press(fvolt,b);if(volt!=='all'&&cat!=='fonte'){cat='fonte';press(fcat,fcat.querySelector('[data-c="fonte"]'))}applyFilter()})});
+
+  function cartItems(){return P.filter(function(p){return cart[p.id]}).map(function(p){return {p:p,q:cart[p.id]}})}
+  function renderCart(){
+    var items=cartItems(),ul=$('clist');
+    ul.innerHTML='';
+    items.forEach(function(it){
+      var li=document.createElement('li');
+      li.innerHTML='<span>'+it.q+'x '+it.p.n+(it.p.v?' ('+it.p.v+' V)':'')+'</span><button type="button" aria-label="Remover '+it.p.n+'">Remover</button>';
+      li.querySelector('button').addEventListener('click',function(){delete cart[it.p.id];renderCart()});
+      ul.appendChild(li);
+    });
+    $('cempty').hidden=items.length>0;
+    updOrder();
+  }
+  function orderMsg(){
+    var items=cartItems(),ent=document.querySelector('input[name="ent"]:checked').value;
+    var l=['Olá! Quero fazer um pedido pelo site:',''];
+    items.forEach(function(it){l.push('- '+it.q+'x '+it.p.n+(it.p.v?' ('+it.p.v+' V)':'')+(it.p.b?' - '+it.p.b:''))});
+    l.push('','Nome: '+($('p-nome').value.trim()||'(informar)'));
+    l.push(ent==='entrega'?'Receber em casa: '+($('p-end').value.trim()||'(informar endereço)'):'Vou retirar na loja.');
+    l.push('','Pode me passar o valor e a disponibilidade?');
+    return l.join('\n');
+  }
+  function orderErr(){
+    if(!cartItems().length)return 'Adicione pelo menos um item.';
+    if(!$('p-nome').value.trim())return 'Informe seu nome.';
+    if(document.querySelector('input[name="ent"]:checked').value==='entrega'&&!$('p-end').value.trim())return 'Informe o endereço para entrega.';
+    return '';
+  }
+  function updOrder(){
+    var e=orderErr(),a=$('p-send');
+    a.href=wa(orderMsg());
+    a.setAttribute('aria-disabled',e?'true':'false');
+    $('p-err').textContent=cartItems().length&&e?e:'';
+  }
+  ['p-nome','p-end'].forEach(function(id){$(id).addEventListener('input',updOrder)});
+  document.querySelectorAll('input[name="ent"]').forEach(function(r){r.addEventListener('change',function(){$('p-endw').hidden=r.value!=='entrega'||!r.checked;updOrder()})});
+  $('p-send').addEventListener('click',function(ev){var e=orderErr();if(e){ev.preventDefault();$('p-err').textContent=e}});
+  renderCart();
+
+  /* ---------- Agendamento de coleta ---------- */
+  var DIAS=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
+  function pad(n){return (n<10?'0':'')+n}
+  function parse(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s);return m?new Date(+m[1],+m[2]-1,+m[3]):null}
+  function slots(s){
+    var d=parse(s);if(!d)return [];
+    var w=d.getDay();if(w===0)return [];
+    var last=w===6?13:17,out=[];
+    /* se a coleta for hoje, não oferece horários que já passaram */
+    var first=s===today?Math.max(8,now.getHours()+1):8;
+    for(var h=first;h<=last;h++)out.push(pad(h)+':00');
+    return out;
+  }
+  function fmtDate(s){var d=parse(s);return pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear()+' ('+DIAS[d.getDay()]+')'}
+  var dia=$('c-dia'),hr=$('c-hr');
+  var now=new Date();
+  var today=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
+  dia.min=today;
+  (function(){ /* sugere o próximo dia útil */
+    var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);
+    if(d.getDay()===0)d.setDate(d.getDate()+1);
+    dia.value=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+  })();
+  function fillSlots(){
+    var sl=slots(dia.value),keep=hr.value;
+    hr.innerHTML=sl.length?sl.map(function(h){return '<option>'+h+'</option>'}).join(''):'<option value="">Sem horários</option>';
+    if(keep&&sl.indexOf(keep)>-1)hr.value=keep;
+  }
+  function colMsg(){
+    var v=function(id){return $(id).value.trim()};
+    var l=['Olá! Quero agendar a coleta de um aparelho pelo site:',''];
+    l.push('Nome: '+(v('c-nome')||'(informar)'));
+    l.push('Aparelho: '+(v('c-ap')||'(informar)')+(v('c-marca')?' - '+v('c-marca'):''));
+    l.push('Defeito: '+(v('c-def')||'(informar)'));
+    l.push('Dia: '+(parse(dia.value)?fmtDate(dia.value):'(informar)'));
+    l.push('Horário: '+(hr.value||'(informar)'));
+    l.push('Endereço: '+(v('c-end')||'(informar)'));
+    l.push('','Pode confirmar o horário?');
+    return l.join('\n');
+  }
+  function colErr(){
+    var v=function(id){return $(id).value.trim()};
+    if(!v('c-nome'))return 'Informe seu nome.';
+    if(!v('c-ap'))return 'Escolha o aparelho.';
+    if(!v('c-def'))return 'Descreva o defeito.';
+    var d=parse(dia.value);
+    if(!d)return 'Escolha o dia da coleta.';
+    if(dia.value<today)return 'Escolha uma data a partir de hoje.';
+    if(d.getDay()===0)return 'Não atendemos aos domingos. Escolha outro dia.';
+    if(!hr.value)return 'Escolha o horário.';
+    if(!v('c-end'))return 'Informe o endereço e o bairro.';
+    return '';
+  }
+  function updCol(showErr){
+    var e=colErr(),a=$('c-send');
+    $('c-pv').textContent=colMsg();
+    a.href=wa(colMsg());
+    a.setAttribute('aria-disabled',e?'true':'false');
+    var d=parse(dia.value);
+    $('c-err').textContent=(showErr||(d&&d.getDay()===0))?e:'';
+  }
+  dia.addEventListener('change',function(){fillSlots();updCol(true)});
+  ['c-nome','c-ap','c-marca','c-def','c-hr','c-end'].forEach(function(id){$(id).addEventListener('input',function(){updCol(false)});$(id).addEventListener('change',function(){updCol(false)})});
+  $('c-send').addEventListener('click',function(ev){var e=colErr();if(e){ev.preventDefault();updCol(true)}});
+  fillSlots();updCol(false);
+})();
+</script>
+</body>
+</html>
