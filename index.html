@@ -68,7 +68,7 @@ nav.main a:hover{color:var(--white)}
     <img src="img/logo.png" alt="Logo da Eletrônica Express" width="52" height="52">
     <span class="nm">Eletrônica Express<small>CONSERTOS E VENDAS</small></span>
   </a>
-  <nav class="main" id="nav" aria-label="Principal"><a href="#servicos">Serviços</a><a href="#coleta">Agendar coleta</a><a href="#loja">Loja</a><a href="#fotos">Fotos</a><a href="#contato">Contato</a></nav>
+  <nav class="main" id="nav" aria-label="Principal"><a href="#coleta">Agendar coleta</a><a href="#servicos">Serviços</a><a href="#loja">Loja</a><a href="#fotos">Fotos</a><a href="#contato">Contato</a></nav>
   <button class="mb" id="mb" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></button>
   <a class="call" href="https://wa.me/5588981621685?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Eletr%C3%B4nica%20Express." rel="noopener"><svg aria-hidden="true"><use href="#i-phone"/></svg><span class="t">(88) 98162-1685</span></a>
 </div></header>
@@ -132,6 +132,39 @@ nav.main a:hover{color:var(--white)}
   </div>
 </div></section>
 
+<section class="blk alt coleta" id="coleta"><div class="wrap">
+  <div class="hd"><span class="kicker">Retirada em casa</span><h2>Agende a coleta</h2><p>Preencha, confira a mensagem e envie no WhatsApp. A gente confirma o horário com você.</p></div>
+  <div class="steps">
+    <div class="st"><b>Você agenda</b><span>Preencha o formulário e envie no WhatsApp.</span></div>
+    <div class="st"><b>A gente busca</b><span>Combinamos o horário e retiramos o aparelho em casa.</span></div>
+    <div class="st"><b>Orçamento</b><span>Diagnóstico na bancada e valor enviado antes de consertar.</span></div>
+    <div class="st"><b>Entrega</b><span>Aprovou, consertamos e levamos de volta funcionando.</span></div>
+  </div>
+  <div class="cgrid">
+    <form class="card" id="fcol" novalidate autocomplete="off">
+      <label for="c-nome">Seu nome</label><input id="c-nome" maxlength="60" placeholder="Nome e sobrenome">
+      <div class="r2">
+        <div><label for="c-ap">Qual aparelho</label>
+          <select id="c-ap"><option value="">Escolha</option><option>Televisor</option><option>Ventilador</option><option>Air fryer</option><option>Caixa de som</option><option>Rádio</option><option>Micro-ondas</option><option>Outro</option></select></div>
+        <div><label for="c-marca">Marca e modelo (opcional)</label><input id="c-marca" maxlength="60" placeholder="Ex.: Samsung 43 polegadas"></div>
+      </div>
+      <label for="c-def">Qual o defeito</label><textarea id="c-def" maxlength="300" placeholder="Ex.: liga mas não aparece imagem"></textarea>
+      <div class="r2">
+        <div><label for="c-dia">Dia da coleta</label><input type="date" id="c-dia"></div>
+        <div><label for="c-hr">Horário</label><select id="c-hr"></select></div>
+      </div>
+      <label for="c-end">Endereço e bairro</label><input id="c-end" maxlength="120" placeholder="Rua, número e bairro">
+      <p class="err" id="c-err" role="alert"></p>
+      <a class="send" id="c-send" href="#" rel="noopener" aria-disabled="true"><svg aria-hidden="true"><use href="#i-phone"/></svg>Enviar agendamento no WhatsApp</a>
+      <p class="small">Não atendemos aos domingos. Sábado até as 14h. O horário só vale depois da nossa confirmação.</p>
+    </form>
+    <div>
+      <div class="pvh">Mensagem que será enviada</div>
+      <div class="pv" id="c-pv"></div>
+    </div>
+  </div>
+</div></section>
+
 <style>
 .perks{background:var(--ice);border-bottom:1px solid var(--line)}
 .perks .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
@@ -172,7 +205,7 @@ section.blk{padding:72px 0}
     <article class="sv"><img class="foto tv" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/LG%EC%A0%84%EC%9E%90%2C_%EA%B9%9C%EB%B9%A1%EC%9E%84_%EC%97%86%EB%8A%94_55%EC%9D%B8%EC%B9%98_3D_OLED_TV_%EA%B3%B5%EA%B0%9C%282%29.jpg/960px-LG%EC%A0%84%EC%9E%90%2C_%EA%B9%9C%EB%B9%A1%EC%9E%84_%EC%97%86%EB%8A%94_55%EC%9D%B8%EC%B9%98_3D_OLED_TV_%EA%B3%B5%EA%B0%9C%282%29.jpg" alt="Televisor LG" loading="lazy"><h3>Televisores</h3><p>Não liga, tela escura, sem imagem ou sem som. Fonte, placa e backlight.</p></article>
     <article class="sv"><img class="foto" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/Ventilador_Brit%C3%A2nia.jpg/500px-Ventilador_Brit%C3%A2nia.jpg" alt="Ventilador Britânia" loading="lazy"><h3>Ventiladores</h3><p>Fraco, barulhento ou parado. Capacitor, motor e controle de velocidade.</p></article>
     <article class="sv"><img class="foto" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/Airfryer_Convert.jpg/500px-Airfryer_Convert.jpg" alt="Air fryer Philips" loading="lazy"><h3>Air fryer</h3><p>Não esquenta, não liga ou desarma. Resistência, termostato e placa.</p></article>
-    <article class="sv"><img class="foto" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Philips_D8444_stereo_radio_recorder_%28boombox%2C_ghettoblaster%29_-_edited%2C_without_background.jpg/500px-Philips_D8444_stereo_radio_recorder_%28boombox%2C_ghettoblaster%29_-_edited%2C_without_background.jpg" alt="Aparelho de som Philips" loading="lazy"><h3>Som e outros</h3><p>Caixas de som, rádios, micro-ondas e mais. Mande uma foto e a gente avalia.</p></article>
+    <article class="sv"><img class="foto" src="https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/LG_Mini_Hi-Fi_System_CM4350_%282017%29.jpg/500px-LG_Mini_Hi-Fi_System_CM4350_%282017%29.jpg" alt="Mini system LG" loading="lazy"><h3>Som e outros</h3><p>Caixas de som, rádios, micro-ondas e mais. Mande uma foto e a gente avalia.</p></article>
   </div>
 </div></section>
 
@@ -202,39 +235,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);outline:none;bo
 .st b{display:block;font:italic 800 24px/1.05 var(--display);text-transform:uppercase;color:var(--navy);margin-bottom:4px}
 .st span{font-size:14.5px;color:var(--muted)}
 </style>
-<section class="blk alt coleta" id="coleta"><div class="wrap">
-  <div class="hd"><span class="kicker">Retirada em casa</span><h2>Agende a coleta</h2><p>Preencha, confira a mensagem e envie no WhatsApp. A gente confirma o horário com você.</p></div>
-  <div class="steps">
-    <div class="st"><b>Você agenda</b><span>Preencha o formulário e envie no WhatsApp.</span></div>
-    <div class="st"><b>A gente busca</b><span>Combinamos o horário e retiramos o aparelho em casa.</span></div>
-    <div class="st"><b>Orçamento</b><span>Diagnóstico na bancada e valor enviado antes de consertar.</span></div>
-    <div class="st"><b>Entrega</b><span>Aprovou, consertamos e levamos de volta funcionando.</span></div>
-  </div>
-  <div class="cgrid">
-    <form class="card" id="fcol" novalidate autocomplete="off">
-      <label for="c-nome">Seu nome</label><input id="c-nome" maxlength="60" placeholder="Nome e sobrenome">
-      <div class="r2">
-        <div><label for="c-ap">Qual aparelho</label>
-          <select id="c-ap"><option value="">Escolha</option><option>Televisor</option><option>Ventilador</option><option>Air fryer</option><option>Caixa de som</option><option>Rádio</option><option>Micro-ondas</option><option>Outro</option></select></div>
-        <div><label for="c-marca">Marca e modelo (opcional)</label><input id="c-marca" maxlength="60" placeholder="Ex.: Samsung 43 polegadas"></div>
-      </div>
-      <label for="c-def">Qual o defeito</label><textarea id="c-def" maxlength="300" placeholder="Ex.: liga mas não aparece imagem"></textarea>
-      <div class="r2">
-        <div><label for="c-dia">Dia da coleta</label><input type="date" id="c-dia"></div>
-        <div><label for="c-hr">Horário</label><select id="c-hr"></select></div>
-      </div>
-      <label for="c-end">Endereço e bairro</label><input id="c-end" maxlength="120" placeholder="Rua, número e bairro">
-      <p class="err" id="c-err" role="alert"></p>
-      <a class="send" id="c-send" href="#" rel="noopener" aria-disabled="true"><svg aria-hidden="true"><use href="#i-phone"/></svg>Enviar agendamento no WhatsApp</a>
-      <p class="small">Não atendemos aos domingos. Sábado até as 14h. O horário só vale depois da nossa confirmação.</p>
-    </form>
-    <div>
-      <div class="pvh">Mensagem que será enviada</div>
-      <div class="pv" id="c-pv"></div>
-    </div>
-  </div>
-</div></section>
-
 <style>
 .filters{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .filters button{font:700 15px var(--body);padding:9px 18px;border-radius:999px;border:2px solid var(--navy);background:var(--white);color:var(--navy);cursor:pointer;transition:transform .2s}
@@ -356,7 +356,7 @@ footer a{color:var(--white)}
   <div><img class="flogo" src="img/logo.png" alt="Logo da Eletrônica Express" width="72" height="72"><h2>Fale com a <em>Express</em></h2><a class="fnum" href="https://wa.me/5588981621685?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Eletr%C3%B4nica%20Express." rel="noopener"><svg aria-hidden="true"><use href="#i-phone"/></svg>(88) 98162-1685</a></div>
   <div><h3>Loja</h3><p>Av. Ten. Matias, 365<br>Guaraciaba do Norte, CE<br><a href="https://www.google.com/maps/search/?api=1&amp;query=Av.+Ten.+Matias,+365,+Guaraciaba+do+Norte,+CE" rel="noopener">Como chegar no Google Maps</a></p><h3 style="margin-top:18px">Horário</h3><p>Segunda a sexta, 8h às 18h<br>Sábado, 8h às 14h</p></div>
   <div><h3>Redes</h3><p><a href="https://www.instagram.com/eletronica_express01" rel="noopener">Instagram @eletronica_express01</a></p></div>
-  <details class="copy"><summary>Créditos das fotos ilustrativas (Wikimedia Commons)</summary><a href="https://commons.wikimedia.org/wiki/File:LG%EC%A0%84%EC%9E%90,_%EA%B9%9C%EB%B9%A1%EC%9E%84_%EC%97%86%EB%8A%94_55%EC%9D%B8%EC%B9%98_3D_OLED_TV_%EA%B3%B5%EA%B0%9C(2).jpg" rel="noopener">Televisor LG</a>: LG전자 (imagem recortada), <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener">CC BY 2.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Ventilador_Brit%C3%A2nia.jpg" rel="noopener">Ventilador Britânia</a>: Guigag1, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Airfryer_Convert.jpg" rel="noopener">Air fryer Philips</a>: Maurina Rara, <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener">CC BY 2.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Philips_D8444_stereo_radio_recorder_%28boombox%2C_ghettoblaster%29_-_edited%2C_without_background.jpg" rel="noopener">Aparelho de som Philips</a>: Retired electrician, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="noopener">CC0</a>; <a href="https://commons.wikimedia.org/wiki/File:Cinch-Stecker.jpg" rel="noopener">Cabo RCA</a>: Wollschaf, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener">CC BY-SA 3.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Mikrofon_dynamiczny_PG58_firmy_Shure.jpg" rel="noopener">Microfone</a>: muzyczny.pl, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:GA100_Mic.png" rel="noopener">Microfone de lapela</a>: 多多123, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Aluminium_Electrolytic_Capacitors.jpg" rel="noopener">Capacitores</a>: Brihaspati, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:LED_strip_on_reel.jpg" rel="noopener">Fita de LED</a>: Andrey Gvrv, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener">CC BY-SA 3.0</a>.</details>
+  <details class="copy"><summary>Créditos das fotos ilustrativas (Wikimedia Commons)</summary><a href="https://commons.wikimedia.org/wiki/File:LG%EC%A0%84%EC%9E%90,_%EA%B9%9C%EB%B9%A1%EC%9E%84_%EC%97%86%EB%8A%94_55%EC%9D%B8%EC%B9%98_3D_OLED_TV_%EA%B3%B5%EA%B0%9C(2).jpg" rel="noopener">Televisor LG</a>: LG전자 (imagem recortada), <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener">CC BY 2.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Ventilador_Brit%C3%A2nia.jpg" rel="noopener">Ventilador Britânia</a>: Guigag1, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Airfryer_Convert.jpg" rel="noopener">Air fryer Philips</a>: Maurina Rara, <a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener">CC BY 2.0</a>; <a href="https://commons.wikimedia.org/wiki/File:LG_Mini_Hi-Fi_System_CM4350_(2017).jpg" rel="noopener">Mini system LG</a>: Lionel Allorge, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener">CC BY-SA 3.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Cinch-Stecker.jpg" rel="noopener">Cabo RCA</a>: Wollschaf, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener">CC BY-SA 3.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Mikrofon_dynamiczny_PG58_firmy_Shure.jpg" rel="noopener">Microfone</a>: muzyczny.pl, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:GA100_Mic.png" rel="noopener">Microfone de lapela</a>: 多多123, <a href="https://creativecommons.org/licenses/by/4.0/" rel="noopener">CC BY 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:Aluminium_Electrolytic_Capacitors.jpg" rel="noopener">Capacitores</a>: Brihaspati, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="noopener">CC BY-SA 4.0</a>; <a href="https://commons.wikimedia.org/wiki/File:LED_strip_on_reel.jpg" rel="noopener">Fita de LED</a>: Andrey Gvrv, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener">CC BY-SA 3.0</a>.</details>
   <p class="copy">© Eletrônica Express. Consertos e vendas.</p>
 </div></footer>
 <a class="fab" href="https://wa.me/5588981621685?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Eletr%C3%B4nica%20Express." rel="noopener" aria-label="Chamar no WhatsApp"><svg aria-hidden="true"><use href="#i-phone"/></svg></a>
