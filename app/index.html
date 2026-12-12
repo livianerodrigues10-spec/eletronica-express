@@ -111,7 +111,7 @@ svg.ic{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;strok
 <label for="ct">WhatsApp com DDD</label><input id="ct" required inputmode="tel" autocomplete="tel" placeholder="(88) 90000-0000">
 <label for="ce">Endereço (rua, número, bairro, cidade)</label><input id="ce" required minlength="5" maxlength="200" autocomplete="street-address">
 <label for="ca">Aparelho e o que está acontecendo</label><input id="ca" required minlength="2" maxlength="120" placeholder="TV LG não liga">
-<div class="row"><div><label for="cd">Dia</label><input id="cd" type="date" required></div><div><label for="cp">Período</label><select id="cp"><option>Manhã</option><option>Tarde</option></select></div></div>
+<div class="row"><div><label for="cd">Dia</label><input id="cd" type="date" required></div><div><label for="ch">Horário livre</label><select id="ch" required><option value="">Escolha o dia</option></select></div></div>
 <button class="full">Pedir retirada</button>
 <p class="small">Usamos seus dados só para buscar e consertar o aparelho.</p>
 </form>
@@ -149,6 +149,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const hoje=()=>new Date().toLocaleDateString('en-CA',{timeZone:'America/Fortaleza'});
 const dia=d=>d?d.split('-').reverse().join('/'):'';
+const quando=c=>c.hora?c.hora.slice(0,5):c.periodo;
 const reais=v=>Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 const num=s=>{s=String(s).trim().replace(/[R$\s]/g,'');if(!s)return null;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');const n=Number(s);if(!isFinite(n)||n<0)throw Error('Valor inválido. Use, por exemplo, 150,00');return n};
 const fone=s=>{let n=String(s).replace(/\D/g,'');if(n.length>11&&n.startsWith('55'))n=n.slice(2);if(n.length<10||n.length>11)throw Error('Confira o telefone com DDD');return n};
@@ -179,6 +180,20 @@ function mostrar(v){$('#flut').hidden=v!=='cliente';$('#barra').hidden=v==='loja
 $$('[data-ir]').forEach(b=>b.onclick=()=>$('#'+b.dataset.ir).scrollIntoView({behavior:'smooth'}));
 $$('.ap').forEach(b=>b.onclick=()=>{$('#ca').value=b.dataset.ap+': ';$('#agendar').scrollIntoView({behavior:'smooth'});$('#ca').focus({preventScroll:true})});
 $('#cd').min=hoje();
+const HORAS=['08:00','09:00','10:00','11:00','14:00','15:00','16:00','17:00'];
+let pedidoHoras=0;
+async function livres(){
+  const d=$('#cd').value,s=$('#ch'),n=++pedidoHoras,so=t=>s.innerHTML=`<option value="">${t}</option>`;
+  if(!d)return so('Escolha o dia');
+  if(new Date(d+'T12:00').getDay()===0)return so('Domingo não tem');
+  so('Carregando...');
+  try{const r=await req('/rest/v1/rpc/horarios_ocupados',{method:'POST',body:{p_dia:d}});if(n!==pedidoHoras)return;
+    const a=new Date(),agora=String(a.getHours()).padStart(2,'0')+':'+String(a.getMinutes()).padStart(2,'0');
+    const l=HORAS.filter(h=>!(r||[]).includes(h)&&(d!==hoje()||h>agora));
+    if(!l.length)return so('Dia cheio, escolha outro');
+    s.innerHTML='<option value="">Escolha</option>'+l.map(h=>`<option>${h}</option>`).join('')
+  }catch(x){if(n===pedidoHoras){so('Toque no dia de novo');aviso(x.message,true)}}}
+$('#cd').onchange=livres;
 {const v=$('#vinheta'),fim=()=>v.remove();$('#pular').onclick=fim;let visto;try{visto=sessionStorage.getItem('ee-vinheta');sessionStorage.setItem('ee-vinheta','1')}catch(e){}if(visto)fim();else setTimeout(fim,3200)}
 $$('[data-nav]').forEach(b=>b.onclick=e=>{const d=b.dataset.nav;
   if($('#cliente').hidden){if(!$('#loja').hidden){scrollTo({top:0,behavior:'smooth'});return}mostrar('cliente')}$('#'+d).scrollIntoView({behavior:'smooth'})});
@@ -189,12 +204,13 @@ $('#fver').onsubmit=tentar(async()=>{
   `<div class="card"><h3>${esc(f.aparelho)}</h3><p style="margin:6px 0;font-weight:700">${PASSO[f.status]}</p><div class="small">Código ${esc(f.codigo)} · previsão ${dia(f.previsao)}</div>${f.orcamento!=null?`<span class="tag">Orçamento ${reais(f.orcamento)}</span>`:''}<ol>${ET.map((e,i)=>`<li class="${i<f.status?'ok':i===f.status?'ok now':''}">${e}</li>`).join('')}</ol><a class="btn zap full" target="_blank" rel="noopener" href="${esc('https://wa.me/5588981621685?text='+encodeURIComponent(`Olá! Quero falar sobre o aparelho ${f.codigo}.`))}">${f.status===2?'Responder o orçamento':'Falar sobre este aparelho'}</a></div>`});
 $('#fcol').onsubmit=tentar(async()=>{
   $('#pedido').innerHTML='';
-  const d={p_nome:$('#cn').value,p_telefone:fone($('#ct').value),p_endereco:$('#ce').value,p_aparelho:$('#ca').value,p_dia:$('#cd').value,p_periodo:$('#cp').value};
-  await req('/rest/v1/rpc/agendar_retirada',{method:'POST',body:d});
-  const m=`Olá! Pedi a retirada pelo app.\nNome: ${d.p_nome}\nAparelho: ${d.p_aparelho}\nEndereço: ${d.p_endereco}\nDia: ${dia(d.p_dia)} (${d.p_periodo})`;
-  $('#fcol').reset();
-  $('#pedido').innerHTML=`<div class="card"><h3>Pedido registrado</h3><p class="small">Falta um passo: toque no botão e envie a mensagem para a loja.</p><a class="btn zap full" href="${esc(zap('88981621685',m))}">Avisar a loja pelo WhatsApp</a></div>`;
-  aviso('Pedido salvo. Agora avise a loja pelo WhatsApp.')});
+  const d={p_nome:$('#cn').value,p_telefone:fone($('#ct').value),p_endereco:$('#ce').value,p_aparelho:$('#ca').value,p_dia:$('#cd').value,p_hora:$('#ch').value};
+  try{await req('/rest/v1/rpc/agendar_retirada',{method:'POST',body:d})}catch(x){livres();throw x}
+  const m=`Olá! Pedi a retirada pelo app.\nNome: ${d.p_nome}\nWhatsApp: ${d.p_telefone}\nAparelho: ${d.p_aparelho}\nEndereço: ${d.p_endereco}\nDia: ${dia(d.p_dia)} às ${d.p_hora}`;
+  $('#fcol').reset();livres();
+  $('#pedido').innerHTML=`<div class="card"><h3>Pedido registrado</h3><p class="small">O WhatsApp vai abrir. Toque em enviar. Se não abrir, use o botão.</p><a class="btn zap full" href="${esc(zap('88981621685',m))}">Avisar a loja pelo WhatsApp</a></div>`;
+  aviso('Horário reservado. Envie a mensagem no WhatsApp.');
+  location.href=zap('88981621685',m)});
 
 $('#alternar').onclick=tentar(async()=>{
   if(!$('#loja').hidden){guardar(null);D=null;$('#painel').innerHTML='';mostrar('cliente')}
@@ -214,7 +230,7 @@ $('#flog').onsubmit=tentar(async()=>{
 let D=null,aba='Fichas',busca='';
 async function carregar(){
   const g=async t=>{const tudo=[];for(;;){const p=await req('/rest/v1/'+t+'&limit=1000&offset='+tudo.length);tudo.push(...p);if(p.length<1000)return tudo}};
-  const [fichas,coletas,entradas,produtos]=await Promise.all([g('fichas?select=*&order=criado_em.desc'),g('coletas?select=*&order=dia.asc,criado_em.asc'),g('entradas?select=*&order=data.desc'),g('produtos?select=*&order=nome.asc')]);
+  const [fichas,coletas,entradas,produtos]=await Promise.all([g('fichas?select=*&order=criado_em.desc'),g('coletas?select=*&order=dia.asc,hora.asc,criado_em.asc'),g('entradas?select=*&order=data.desc'),g('produtos?select=*&order=nome.asc')]);
   D={fichas,coletas,entradas,produtos}}
 async function abrir(){
   const eu=await req('/rest/v1/equipe?select=nome');
@@ -240,8 +256,8 @@ Fichas(){
   <input id="busca" placeholder="Procurar por nome ou código" aria-label="Procurar ficha" value="${esc(busca)}"><div id="lista" style="margin-top:12px">${listaFichas()}</div>`},
 Retiradas(){
   const v=D.coletas.filter(c=>c.situacao==='Nova'||c.situacao==='Confirmada');
-  return v.map(c=>`<div class="card" data-id="${c.id}"><h3>${dia(c.dia)} · ${c.periodo}</h3><span class="tag">${c.situacao}</span><div><b>${esc(c.nome)}</b> · ${esc(c.telefone)}</div><div>${esc(c.aparelho)}</div><div class="small">${esc(c.endereco)}</div>
-  <div class="row"><a class="btn zap" target="_blank" rel="noopener" href="${esc(zap(c.telefone,`Olá, ${c.nome}! Aqui é da Eletrônica Express. Recebemos seu pedido de retirada para ${dia(c.dia)}, no período da ${c.periodo.toLowerCase()}. Podemos confirmar?`))}">Chamar no WhatsApp</a>
+  return v.map(c=>`<div class="card" data-id="${c.id}"><h3>${dia(c.dia)} · ${quando(c)}</h3><span class="tag">${c.situacao}</span><div><b>${esc(c.nome)}</b> · ${esc(c.telefone)}</div><div>${esc(c.aparelho)}</div><div class="small">${esc(c.endereco)}</div>
+  <div class="row"><a class="btn zap" target="_blank" rel="noopener" href="${esc(zap(c.telefone,`Olá, ${c.nome}! Aqui é da Eletrônica Express. Recebemos seu pedido de retirada para ${dia(c.dia)}, ${c.hora?'às '+quando(c):'no período da '+c.periodo.toLowerCase()}. Podemos confirmar?`))}">Chamar no WhatsApp</a>
   ${c.situacao==='Nova'?'<button data-a="col" data-v="Confirmada">Confirmar</button>':'<button data-a="colficha">Já busquei: criar ficha</button>'}<button class="sec" data-a="col" data-v="Cancelada">Cancelar</button></div></div>`).join('')||vazio('Nenhum pedido de retirada agora.')},
 Clientes(){
   const m=new Map();for(const f of D.fichas){const c=m.get(f.telefone)||{n:f.cliente,t:f.telefone,q:0,d:0};c.q++;c.d+=f.status>=4?falta(f):0;m.set(f.telefone,c)}
