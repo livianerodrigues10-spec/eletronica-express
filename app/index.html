@@ -3,6 +3,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#0F2250">
 <title>Meu Aparelho - Eletrônica Express</title>
+<link rel="icon" href="../img/logo.png"><link rel="apple-touch-icon" href="../img/logo.png">
 <style>
 :root{--a:#0F2250;--b:#1B3874;--c:#153B7D;--w:#FCFBFE;--r:#E83D4B;--g:#128C4A;--l:#EEF3FB;--t:#4A5C85;color-scheme:light}
 *{box-sizing:border-box}body{margin:0;background:var(--l);color:var(--a);font:16px/1.45 system-ui,-apple-system,sans-serif}
@@ -75,6 +76,7 @@ svg.ic{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;strok
 #vinheta p{margin:0;background:#fff;color:#0F2250;border-radius:99px;padding:11px 18px;font:800 15px system-ui;animation:entra .6s .7s both}
 @keyframes entra{from{opacity:0;transform:translateX(40px) scale(1.04)}to{opacity:1;transform:none}}@keyframes sai{to{opacity:0}}
 #pular{position:absolute;top:12px;right:12px;background:#0008;border:0;padding:8px 16px}
+input[type=date]{-webkit-appearance:none;appearance:none;min-height:48px;display:block}input[type=date]::-webkit-date-and-time-value{text-align:left}
 @media (prefers-reduced-motion:reduce){#vinheta{display:none}}
 </style></head><body>
 <div id="vinheta" role="dialog" aria-label="Abertura da Eletrônica Express">
@@ -188,10 +190,12 @@ let pedidoHoras=0;
 async function livres(){
   const d=$('#cd').value,s=$('#ch'),n=++pedidoHoras,so=t=>s.innerHTML=`<option value="">${t}</option>`;
   if(!d)return so('Escolha o dia');
+  if(d<hoje())return so('Esse dia já passou');
+  if((new Date(d)-new Date(hoje()))/864e5>60)return so('Só até 60 dias');
   if(new Date(d+'T12:00').getDay()===0)return so('Domingo não tem');
   so('Carregando...');
   try{const r=await req('/rest/v1/rpc/horarios_ocupados',{method:'POST',body:{p_dia:d}});if(n!==pedidoHoras)return;
-    const a=new Date(),agora=String(a.getHours()).padStart(2,'0')+':'+String(a.getMinutes()).padStart(2,'0');
+    const agora=new Date().toLocaleTimeString('pt-BR',{timeZone:'America/Fortaleza',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
     const l=HORAS.filter(h=>!(r||[]).includes(h)&&(d!==hoje()||h>agora));
     if(!l.length)return so('Dia cheio, escolha outro');
     s.innerHTML='<option value="">Escolha</option>'+l.map(h=>`<option>${h}</option>`).join('')
@@ -249,20 +253,27 @@ const vazio=t=>`<p class="small">${t}</p>`;
 
 const amanhaUtil=()=>{const d=new Date(hoje()+'T12:00');if(d.getDay()===0)d.setDate(d.getDate()+1);return d.toLocaleDateString('en-CA')};
 let diaAg=null;
-function vagas(){
-  const d=diaAg||(diaAg=amanhaUtil()),dom=new Date(d+'T12:00').getDay()===0;
+function lista(){
+  const d=diaAg,dom=new Date(d+'T12:00').getDay()===0;
   const dodia=D.coletas.filter(c=>c.dia===d&&c.situacao!=='Cancelada'),sem=dodia.filter(c=>!c.hora).length;
-  return`<div class="card"><h3>Agenda</h3><input type="date" id="diaag" value="${d}" aria-label="Dia da agenda">
-  <p class="small">Verde: livre · Amarelo: aguardando você confirmar com o cliente · Vermelho: ocupado</p>`+
-  (dom?vazio('Domingo não tem retirada.'):HORAS.map(h=>{const c=dodia.find(x=>x.hora&&x.hora.slice(0,5)===h);
+  return(dom?vazio('Domingo não tem retirada.'):HORAS.map(h=>{const c=dodia.find(x=>x.hora&&x.hora.slice(0,5)===h);
     const[cl,t]=!c?['livre','Livre']:c.situacao==='Nova'?['espera','Aguardando: '+esc(c.nome)]:['ocup','Ocupado: '+esc(c.nome)];
     return`<div class="vaga ${cl}"><b>${h}</b><span>${t}</span></div>`}).join(''))+
-  (sem?`<p class="small">${sem} pedido(s) deste dia sem horário marcado.</p>`:'')+'</div>'}
+  (sem?`<p class="small">${sem} pedido(s) deste dia sem horário marcado.</p>`:'')}
+function vagas(){
+  if(!diaAg)diaAg=amanhaUtil();
+  return`<div class="card"><h3>Agenda</h3><input type="date" id="diaag" value="${diaAg}" aria-label="Dia da agenda">
+  <p class="small">Verde: livre · Amarelo: aguardando você confirmar com o cliente · Vermelho: ocupado</p><div id="vagas">${lista()}</div></div>`}
+function ics(c){
+  const ini=new Date(c.dia+'T'+c.hora.slice(0,5)+':00-03:00'),f=d=>d.toISOString().replace(/[-:]|\.\d{3}/g,''),t=v=>String(v).replace(/[\\;,]/g,'\\$&').replace(/\r?\n/g,'\\n');
+  return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Eletronica Express//App//PT','BEGIN:VEVENT','UID:'+c.id+'@eletronicaexpress','DTSTAMP:'+f(new Date()),'DTSTART:'+f(ini),'DTEND:'+f(new Date(+ini+36e5)),
+    'SUMMARY:'+t('Retirada: '+c.aparelho+' - '+c.nome),'LOCATION:'+t(c.endereco),'DESCRIPTION:'+t('WhatsApp do cliente: '+c.telefone),
+    'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Retirada em 1 hora','TRIGGER:-PT1H','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')}
 function agenda(c){
   if(!c.hora)return'';
   const h=c.hora.slice(0,5).replace(':',''),dt=c.dia.replace(/-/g,''),fim=String(+h.slice(0,2)+1).padStart(2,'0')+h.slice(2);
   const u='https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:'Retirada: '+c.aparelho+' - '+c.nome,dates:`${dt}T${h}00/${dt}T${fim}00`,ctz:'America/Fortaleza',location:c.endereco,details:'WhatsApp do cliente: '+c.telefone});
-  return`<a class="btn sec full" target="_blank" rel="noopener" href="${esc(u)}">Adicionar ao meu calendário</a>`}
+  return`<div class="row"><button type="button" class="sec" data-a="ics">Calendário do iPhone</button><a class="btn sec" target="_blank" rel="noopener" href="${esc(u)}">Google Agenda (Android)</a></div>`}
 
 const TELAS={
 Fichas(){
@@ -318,7 +329,7 @@ function desenhar(){saldo();
   $('#abas').innerHTML=Object.keys(TELAS).map(k=>`<button type="button" data-aba="${k}" aria-pressed="${k===aba}"><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONES[k]}</svg></i>${k}${k==='Retiradas'&&n?` (${n})`:''}</button>`).join('');
   $('#painel').innerHTML=(n&&aba!=='Retiradas'?`<button type="button" class="alerta" data-ver>${n} pedido(s) de retirada aguardando. Toque para ver.</button>`:'')+TELAS[aba]()}
 $('#painel').addEventListener('click',e=>{if(e.target.closest('[data-ver]')){aba='Retiradas';const c=D.coletas.find(x=>x.situacao==='Nova');if(c)diaAg=c.dia;desenhar()}});
-$('#painel').addEventListener('change',e=>{if(e.target.id==='diaag'&&e.target.value){diaAg=e.target.value;desenhar()}});
+$('#painel').addEventListener('change',e=>{if(e.target.id==='diaag'&&e.target.value){diaAg=e.target.value;$('#vagas').innerHTML=lista()}});
 setInterval(async()=>{
   const ocupada=()=>$('#loja').hidden||!D||document.hidden||$('#painel details[open]')||document.activeElement?.matches('input,select');
   if(ocupada())return;
@@ -343,6 +354,7 @@ $('#painel').addEventListener('submit',tentar(async e=>{
 }));
 $('#painel').addEventListener('click',tentar(async e=>{
   const b=e.target.closest('[data-a]');if(!b)return;const id=b.closest('[data-id]').dataset.id,a=b.dataset.a;
+  if(a==='ics'){const u=URL.createObjectURL(new Blob([ics(D.coletas.find(x=>x.id===id))],{type:'text/calendar;charset=utf-8'})),l=Object.assign(document.createElement('a'),{href:u,download:'retirada.ics'});document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
   if(a==='passo'){const f=D.fichas.find(x=>x.id===id);await gravar('fichas',{status:f.status+ +b.dataset.v},id);await pronto('Etapa atualizada. Avise o cliente pelo botão verde.')}
   if(a==='col'){if(b.dataset.v==='Cancelada'&&!confirm('Cancelar este pedido?'))return;await gravar('coletas',{situacao:b.dataset.v},id);await pronto('Pedido atualizado.')}
   if(a==='estorno'){if(!confirm('Cancelar este lançamento?'))return;await gravar('entradas',{cancelado:true},id);await pronto('Lançamento cancelado.')}
