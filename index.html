@@ -133,34 +133,18 @@ nav.main a:hover{color:var(--white)}
 </div></section>
 
 <section class="blk alt coleta" id="coleta"><div class="wrap">
-  <div class="hd"><span class="kicker">Marque o dia</span><h2>Buscamos seu aparelho em casa</h2><p>Preencha, confira a mensagem e envie no WhatsApp. A gente confirma o horário com você.</p></div>
+  <div class="hd"><span class="kicker">Marque o dia</span><h2>Buscamos seu aparelho em casa</h2><p>Escolha o dia e o horário. A gente confirma com você pelo WhatsApp.</p></div>
   <div class="steps">
-    <div class="st"><b>Você agenda</b><span>Preencha o formulário e envie no WhatsApp.</span></div>
+    <div class="st"><b>Você agenda</b><span>Escolha um horário livre e envie no WhatsApp.</span></div>
     <div class="st"><b>A gente busca</b><span>Combinamos o horário e retiramos o aparelho em casa.</span></div>
     <div class="st"><b>Orçamento</b><span>Diagnóstico na bancada e valor enviado antes de consertar.</span></div>
     <div class="st"><b>Entrega</b><span>Aprovou, consertamos e levamos de volta funcionando.</span></div>
   </div>
   <div class="cgrid">
-    <form class="card" id="fcol" novalidate autocomplete="off">
-      <label for="c-nome">Seu nome</label><input id="c-nome" maxlength="60" placeholder="Nome e sobrenome">
-      <div class="r2">
-        <div><label for="c-ap">Qual aparelho</label>
-          <select id="c-ap"><option value="">Escolha</option><option>Televisor</option><option>Ventilador</option><option>Air fryer</option><option>Caixa de som</option><option>Rádio</option><option>Micro-ondas</option><option>Outro</option></select></div>
-        <div><label for="c-marca">Marca e modelo (opcional)</label><input id="c-marca" maxlength="60" placeholder="Ex.: Samsung 43 polegadas"></div>
-      </div>
-      <label for="c-def">Qual o defeito</label><textarea id="c-def" maxlength="300" placeholder="Ex.: liga mas não aparece imagem"></textarea>
-      <div class="r2">
-        <div><label for="c-dia">Dia para buscar</label><input type="date" id="c-dia"></div>
-        <div><label for="c-hr">Horário</label><select id="c-hr"></select></div>
-      </div>
-      <label for="c-end">Endereço e bairro</label><input id="c-end" maxlength="120" placeholder="Rua, número e bairro">
-      <p class="err" id="c-err" role="alert"></p>
-      <a class="send" id="c-send" href="#" rel="noopener" aria-disabled="true"><svg aria-hidden="true"><use href="#i-phone"/></svg>Enviar agendamento no WhatsApp</a>
+    <div class="card">
+      <p>Escolha um horário livre na nossa agenda. Depois o WhatsApp abre com o pedido pronto: é só enviar.</p>
+      <a class="send" href="app/#fcol"><svg aria-hidden="true"><use href="#i-cal"/></svg>Ver horários e agendar</a>
       <p class="small">Não atendemos aos domingos. Sábado até as 14h. O horário só vale depois da nossa confirmação.</p>
-    </form>
-    <div>
-      <div class="pvh">Mensagem que será enviada</div>
-      <div class="pv" id="c-pv"></div>
     </div>
   </div>
 </div></section>
@@ -488,71 +472,6 @@ details.copy{color:#9CB8E6}
   $('p-send').addEventListener('click',function(ev){var e=orderErr();if(e){ev.preventDefault();$('p-err').textContent=e}});
   renderCart();
 
-  /* ---------- Agendamento de coleta ---------- */
-  var DIAS=['domingo','segunda-feira','terça-feira','quarta-feira','quinta-feira','sexta-feira','sábado'];
-  function pad(n){return (n<10?'0':'')+n}
-  function parse(s){var m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(s);return m?new Date(+m[1],+m[2]-1,+m[3]):null}
-  function slots(s){
-    var d=parse(s);if(!d)return [];
-    var w=d.getDay();if(w===0)return [];
-    var last=w===6?13:17,out=[];
-    /* se a coleta for hoje, não oferece horários que já passaram */
-    var first=s===today?Math.max(8,now.getHours()+1):8;
-    for(var h=first;h<=last;h++)out.push(pad(h)+':00');
-    return out;
-  }
-  function fmtDate(s){var d=parse(s);return pad(d.getDate())+'/'+pad(d.getMonth()+1)+'/'+d.getFullYear()+' ('+DIAS[d.getDay()]+')'}
-  var dia=$('c-dia'),hr=$('c-hr');
-  var now=new Date();
-  var today=now.getFullYear()+'-'+pad(now.getMonth()+1)+'-'+pad(now.getDate());
-  dia.min=today;
-  (function(){ /* sugere o próximo dia útil */
-    var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);
-    if(d.getDay()===0)d.setDate(d.getDate()+1);
-    dia.value=d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
-  })();
-  function fillSlots(){
-    var sl=slots(dia.value),keep=hr.value;
-    hr.innerHTML=sl.length?sl.map(function(h){return '<option>'+h+'</option>'}).join(''):'<option value="">Sem horários</option>';
-    if(keep&&sl.indexOf(keep)>-1)hr.value=keep;
-  }
-  function colMsg(){
-    var v=function(id){return $(id).value.trim()};
-    var l=['Olá! Quero que busquem um aparelho em minha casa pelo site:',''];
-    l.push('Nome: '+(v('c-nome')||'(informar)'));
-    l.push('Aparelho: '+(v('c-ap')||'(informar)')+(v('c-marca')?' - '+v('c-marca'):''));
-    l.push('Defeito: '+(v('c-def')||'(informar)'));
-    l.push('Dia: '+(parse(dia.value)?fmtDate(dia.value):'(informar)'));
-    l.push('Horário: '+(hr.value||'(informar)'));
-    l.push('Endereço: '+(v('c-end')||'(informar)'));
-    l.push('','Pode confirmar o horário?');
-    return l.join('\n');
-  }
-  function colErr(){
-    var v=function(id){return $(id).value.trim()};
-    if(!v('c-nome'))return 'Informe seu nome.';
-    if(!v('c-ap'))return 'Escolha o aparelho.';
-    if(!v('c-def'))return 'Descreva o defeito.';
-    var d=parse(dia.value);
-    if(!d)return 'Escolha o dia para buscarmos.';
-    if(dia.value<today)return 'Escolha uma data a partir de hoje.';
-    if(d.getDay()===0)return 'Não atendemos aos domingos. Escolha outro dia.';
-    if(!hr.value)return 'Escolha o horário.';
-    if(!v('c-end'))return 'Informe o endereço e o bairro.';
-    return '';
-  }
-  function updCol(showErr){
-    var e=colErr(),a=$('c-send');
-    $('c-pv').textContent=colMsg();
-    a.href=wa(colMsg());
-    a.setAttribute('aria-disabled',e?'true':'false');
-    var d=parse(dia.value);
-    $('c-err').textContent=(showErr||(d&&d.getDay()===0))?e:'';
-  }
-  dia.addEventListener('change',function(){fillSlots();updCol(true)});
-  ['c-nome','c-ap','c-marca','c-def','c-hr','c-end'].forEach(function(id){$(id).addEventListener('input',function(){updCol(false)});$(id).addEventListener('change',function(){updCol(false)})});
-  $('c-send').addEventListener('click',function(ev){var e=colErr();if(e){ev.preventDefault();updCol(true)}});
-  fillSlots();updCol(false);
 })();
 </script>
 </body>

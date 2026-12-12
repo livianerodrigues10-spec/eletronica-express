@@ -186,6 +186,7 @@ $$('[data-ir]').forEach(b=>b.onclick=()=>$('#'+b.dataset.ir).scrollIntoView({beh
 $$('.ap').forEach(b=>b.onclick=()=>{$('#ca').value=b.dataset.ap+': ';$('#agendar').scrollIntoView({behavior:'smooth'});$('#ca').focus({preventScroll:true})});
 $('#cd').min=hoje();
 const HORAS=['08:00','09:00','10:00','11:00','14:00','15:00','16:00','17:00'];
+const horasDe=d=>new Date(d+'T12:00').getDay()===6?HORAS.filter(h=>h<'14:00'):HORAS;
 let pedidoHoras=0;
 async function livres(){
   const d=$('#cd').value,s=$('#ch'),n=++pedidoHoras,so=t=>s.innerHTML=`<option value="">${t}</option>`;
@@ -196,7 +197,7 @@ async function livres(){
   so('Carregando...');
   try{const r=await req('/rest/v1/rpc/horarios_ocupados',{method:'POST',body:{p_dia:d}});if(n!==pedidoHoras)return;
     const agora=new Date().toLocaleTimeString('pt-BR',{timeZone:'America/Fortaleza',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
-    const l=HORAS.filter(h=>!(r||[]).includes(h)&&(d!==hoje()||h>agora));
+    const l=horasDe(d).filter(h=>!(r||[]).includes(h)&&(d!==hoje()||h>agora));
     if(!l.length)return so('Dia cheio, escolha outro');
     s.innerHTML='<option value="">Escolha</option>'+l.map(h=>`<option>${h}</option>`).join('')
   }catch(x){if(n===pedidoHoras){so('Toque no dia de novo');aviso(x.message,true)}}}
@@ -256,7 +257,7 @@ let diaAg=null;
 function lista(){
   const d=diaAg,dom=new Date(d+'T12:00').getDay()===0;
   const dodia=D.coletas.filter(c=>c.dia===d&&c.situacao!=='Cancelada'),sem=dodia.filter(c=>!c.hora).length;
-  return(dom?vazio('Domingo não tem retirada.'):HORAS.map(h=>{const c=dodia.find(x=>x.hora&&x.hora.slice(0,5)===h);
+  return(dom?vazio('Domingo não tem retirada.'):horasDe(d).map(h=>{const c=dodia.find(x=>x.hora&&x.hora.slice(0,5)===h);
     const[cl,t]=!c?['livre','Livre']:c.situacao==='Nova'?['espera','Aguardando: '+esc(c.nome)]:['ocup','Ocupado: '+esc(c.nome)];
     return`<div class="vaga ${cl}"><b>${h}</b><span>${t}</span></div>`}).join(''))+
   (sem?`<p class="small">${sem} pedido(s) deste dia sem horário marcado.</p>`:'')}
