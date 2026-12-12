@@ -279,7 +279,7 @@ input:focus,select:focus,textarea:focus{border-color:var(--blue);outline:none;bo
 .radios input{width:auto}
 </style>
 <section class="blk" id="loja"><div class="wrap">
-  <div class="hd"><span class="kicker">Loja</span><h2>Fontes, cabos, microfones e peças</h2><p>Monte seu pedido e envie pronto no WhatsApp. O valor de cada item você recebe no WhatsApp, junto com a disponibilidade.</p></div>
+  <div class="hd"><span class="kicker">Loja</span><h2>Fontes, cabos, microfones e peças</h2><p>Monte seu pedido e envie pronto no WhatsApp. O valor de cada item você recebe no WhatsApp, junto com a disponibilidade. Fotos ilustrativas: o modelo pode variar.</p></div>
   <div class="filters" id="fcat" role="group" aria-label="Categoria">
     <button type="button" data-c="all" aria-pressed="true">Tudo</button>
     <button type="button" data-c="fonte" aria-pressed="false">Fontes e carregadores</button>
@@ -385,17 +385,17 @@ footer a{color:var(--white)}
   /* ---------- Loja ---------- */
   var P=[
     {id:'f5a',c:'fonte',b:'Mancine',v:5,n:'Carregador USB de celular',d:'Para celulares, fones e caixas de som que carregam por cabo USB.',i:'f-plug'},
-    {id:'f5b',c:'fonte',b:'Mancine',v:5,n:'Fonte 5 V',d:'Para TV box, pequenos roteadores e acessórios alimentados por USB.',i:'f-plug'},
-    {id:'f9a',c:'fonte',b:'Mancine',v:9,n:'Fonte 9 V',d:'Para pedais, teclados e aparelhos de áudio que pedem 9 V.',i:'f-plug'},
-    {id:'f12a',c:'fonte',b:'Mancine',v:12,n:'Fonte 12 V para câmeras',d:'Para câmeras de segurança (CFTV) e gravadores de 12 V.',i:'f-plug'},
-    {id:'f12b',c:'fonte',b:'Mancine',v:12,n:'Fonte 12 V para LED e roteador',d:'Para fita de LED, roteadores e outros aparelhos de 12 V.',i:'f-plug'},
-    {id:'cm',c:'cabo',n:'Cabo de microfone',d:'Para microfones e instrumentos. Diga o tipo de conector no WhatsApp.',i:'f-cable'},
+    {id:'f5b',c:'fonte',b:'Mancine',v:5,n:'Fonte 5 V',d:'Para TV box, pequenos roteadores e acessórios alimentados por USB.',i:'f-plug',img:'img/produtos/fonte.jpg'},
+    {id:'f9a',c:'fonte',b:'Mancine',v:9,n:'Fonte 9 V',d:'Para pedais, teclados e aparelhos de áudio que pedem 9 V.',i:'f-plug',img:'img/produtos/fonte.jpg'},
+    {id:'f12a',c:'fonte',b:'Mancine',v:12,n:'Fonte 12 V para câmeras',d:'Para câmeras de segurança (CFTV) e gravadores de 12 V.',i:'f-plug',img:'img/produtos/fonte.jpg'},
+    {id:'f12b',c:'fonte',b:'Mancine',v:12,n:'Fonte 12 V para LED e roteador',d:'Para fita de LED, roteadores e outros aparelhos de 12 V.',i:'f-plug',img:'img/produtos/fonte.jpg'},
+    {id:'cm',c:'cabo',n:'Cabo de microfone',d:'Para microfones e instrumentos. Diga o tipo de conector no WhatsApp.',i:'f-cable',img:'img/produtos/cabo-microfone.jpg'},
     {id:'ca',c:'cabo',b:'Inova',n:'Cabo de áudio',d:'Cabos de áudio para caixas de som, TV e aparelhos de som.',i:'f-cable'},
-    {id:'cu',c:'cabo',b:'Inova',n:'Cabo de carga rápida iPhone',d:'Cabo de dados Lightning reforçado, com 2 metros. Consulte outros conectores.',i:'f-cable'},
+    {id:'cu',c:'cabo',b:'Inova',n:'Cabo de carga rápida iPhone',d:'Cabo de dados Lightning reforçado, com 2 metros. Consulte outros conectores.',i:'f-cable',img:'img/produtos/cabo-inova.jpg'},
     {id:'mc',c:'mic',n:'Microfone com fio',d:'Para karaokê, eventos e gravação. Consulte os modelos.',i:'f-mic'},
     {id:'ml',c:'mic',n:'Microfone de lapela',d:'Para vídeos e apresentações. Consulte os modelos.',i:'f-mic'},
     {id:'pl',c:'peca',n:'Tira de LED para TV',d:'Reposição de backlight. Informe marca e polegadas da TV.',i:'f-led'},
-    {id:'ru',c:'peca',b:'Unisom',n:'Reparo de tweeter e driver',d:'Kits de reparo Unisom para tweeters, drivers e bobinas de alto-falante.',i:'f-chip'},
+    {id:'ru',c:'peca',b:'Unisom',n:'Reparo de tweeter e driver',d:'Kits de reparo Unisom para tweeters, drivers e bobinas de alto-falante.',i:'f-chip',img:'img/produtos/reparo-unisom.jpg'},
     {id:'pc',c:'peca',n:'Capacitores e componentes',d:'Capacitores para ventilador, placas e fontes.',i:'f-chip'}
   ];
   var cart={},cat='all',volt='all';
