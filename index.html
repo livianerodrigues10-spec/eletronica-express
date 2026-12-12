@@ -68,7 +68,7 @@ nav.main a:hover{color:var(--white)}
     <img src="img/logo.png" alt="Logo da Eletrônica Express" width="52" height="52">
     <span class="nm">Eletrônica Express<small>CONSERTOS E VENDAS</small></span>
   </a>
-  <nav class="main" id="nav" aria-label="Principal"><a href="#coleta">Agendar coleta</a><a href="#servicos">Serviços</a><a href="#loja">Loja</a><a href="#fotos">Fotos</a><a href="#contato">Contato</a></nav>
+  <nav class="main" id="nav" aria-label="Principal"><a href="#coleta">Agendar retirada de aparelho</a><a href="#servicos">Serviços</a><a href="#loja">Loja</a><a href="#fotos">Fotos</a><a href="#contato">Contato</a></nav>
   <button class="mb" id="mb" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg></button>
   <a class="call" href="https://wa.me/5588981621685?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Eletr%C3%B4nica%20Express." rel="noopener"><svg aria-hidden="true"><use href="#i-phone"/></svg><span class="t">(88) 98162-1685</span></a>
 </div></header>
@@ -113,7 +113,7 @@ nav.main a:hover{color:var(--white)}
     <h1>Quebrou? <em>Express</em> resolve.</h1>
     <p>A gente busca seu aparelho em casa, faz o orçamento sem custo e devolve consertado. E na loja você encontra fontes, cabos, microfones e peças.</p>
     <div class="btns">
-      <a class="btn r" href="#coleta"><svg aria-hidden="true"><use href="#i-cal"/></svg>Agendar coleta</a>
+      <a class="btn r" href="#coleta"><svg aria-hidden="true"><use href="#i-cal"/></svg>Agendar retirada de aparelho</a>
       <a class="btn o" href="#loja">Ver a loja</a>
     </div>
   </div>
@@ -133,7 +133,7 @@ nav.main a:hover{color:var(--white)}
 </div></section>
 
 <section class="blk alt coleta" id="coleta"><div class="wrap">
-  <div class="hd"><span class="kicker">Retirada em casa</span><h2>Agende a coleta</h2><p>Preencha, confira a mensagem e envie no WhatsApp. A gente confirma o horário com você.</p></div>
+  <div class="hd"><span class="kicker">Retirada em casa</span><h2>Agende a retirada do aparelho</h2><p>Preencha, confira a mensagem e envie no WhatsApp. A gente confirma o horário com você.</p></div>
   <div class="steps">
     <div class="st"><b>Você agenda</b><span>Preencha o formulário e envie no WhatsApp.</span></div>
     <div class="st"><b>A gente busca</b><span>Combinamos o horário e retiramos o aparelho em casa.</span></div>
@@ -150,7 +150,7 @@ nav.main a:hover{color:var(--white)}
       </div>
       <label for="c-def">Qual o defeito</label><textarea id="c-def" maxlength="300" placeholder="Ex.: liga mas não aparece imagem"></textarea>
       <div class="r2">
-        <div><label for="c-dia">Dia da coleta</label><input type="date" id="c-dia"></div>
+        <div><label for="c-dia">Dia da retirada</label><input type="date" id="c-dia"></div>
         <div><label for="c-hr">Horário</label><select id="c-hr"></select></div>
       </div>
       <label for="c-end">Endereço e bairro</label><input id="c-end" maxlength="120" placeholder="Rua, número e bairro">
@@ -518,7 +518,7 @@ details.copy{color:#9CB8E6}
   }
   function colMsg(){
     var v=function(id){return $(id).value.trim()};
-    var l=['Olá! Quero agendar a coleta de um aparelho pelo site:',''];
+    var l=['Olá! Quero agendar a retirada de um aparelho pelo site:',''];
     l.push('Nome: '+(v('c-nome')||'(informar)'));
     l.push('Aparelho: '+(v('c-ap')||'(informar)')+(v('c-marca')?' - '+v('c-marca'):''));
     l.push('Defeito: '+(v('c-def')||'(informar)'));
@@ -534,7 +534,7 @@ details.copy{color:#9CB8E6}
     if(!v('c-ap'))return 'Escolha o aparelho.';
     if(!v('c-def'))return 'Descreva o defeito.';
     var d=parse(dia.value);
-    if(!d)return 'Escolha o dia da coleta.';
+    if(!d)return 'Escolha o dia da retirada.';
     if(dia.value<today)return 'Escolha uma data a partir de hoje.';
     if(d.getDay()===0)return 'Não atendemos aos domingos. Escolha outro dia.';
     if(!hr.value)return 'Escolha o horário.';
