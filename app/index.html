@@ -55,6 +55,8 @@ svg.ic{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;strok
 .aps{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:2px 16px 8px}
 .ap{flex:0 0 146px;box-shadow:0 6px 18px #0f225024;scroll-snap-align:start;border-radius:20px;text-align:left}.ap img{aspect-ratio:1;object-fit:contain;background:#fff}.ap b{padding:10px 12px}
 #res,#ver,#agendar,#consertos{scroll-margin-top:12px}
+#flut{position:fixed;right:14px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:6;display:flex;align-items:center;gap:8px;background:#128C4A;color:#fff;font:700 16px system-ui;text-decoration:none;padding:13px 18px;border-radius:30px;box-shadow:0 4px 16px #0f225055}
+#flut svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}#flut[hidden]{display:none}
 .marcas{margin-top:6px;font-size:13px;color:var(--t)}
 #barra{position:fixed;left:0;right:0;bottom:0;background:#fff;box-shadow:0 -2px 14px #0f225022;display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:5}
 #barra button{background:none;border:0;color:var(--t);padding:2px 6px;font:600 11.5px system-ui}#barra svg{display:block;margin:0 auto 3px}#barra button:active{color:var(--b)}
@@ -131,6 +133,7 @@ svg.ic{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;strok
 <div class="card"><button type="button" class="sec full" id="copia">Baixar cópia dos dados</button><p class="small" id="copiaquando"></p></div>
 </div>
 </main>
+<a id="flut" href="https://wa.me/5588981621685?text=Ol%C3%A1!%20Quero%20falar%20com%20a%20Eletr%C3%B4nica%20Express." rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.4-4A8 8 0 1 1 8.2 18.8z"/></svg>WhatsApp</a>
 <nav id="barra" aria-label="Atalhos">
 <button type="button" data-nav="topo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg>Início</button>
 <button type="button" data-nav="ver"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Meu aparelho</button>
@@ -171,7 +174,7 @@ async function renovar(){
 const PASSO=['Recebemos o seu aparelho.','Estamos descobrindo o defeito.','Falta você aprovar o orçamento. Fale com a gente.','O conserto está sendo feito.','Pode buscar, ou pedir que a gente leve.','Entregue. Obrigado pela confiança!'];
 const tentar=f=>async e=>{if(e.type==='submit')e.preventDefault();const b=e.submitter||(e.type==='click'&&e.target.closest('button[data-a],button#alternar'));if(b)b.disabled=true;try{await f(e)}catch(x){aviso(x.message,true)}finally{if(b)b.disabled=false}};
 
-function mostrar(v){$('#barra').hidden=v==='loja';for(const i of['cliente','entrar','loja'])$('#'+i).hidden=i!==v;$('#alternar').hidden=v==='cliente';$('#alternar').textContent=v==='loja'?'Sair':'Voltar';scrollTo(0,0)}
+function mostrar(v){$('#flut').hidden=v!=='cliente';$('#barra').hidden=v==='loja';for(const i of['cliente','entrar','loja'])$('#'+i).hidden=i!==v;$('#alternar').hidden=v==='cliente';$('#alternar').textContent=v==='loja'?'Sair':'Voltar';scrollTo(0,0)}
 $$('[data-ir]').forEach(b=>b.onclick=()=>$('#'+b.dataset.ir).scrollIntoView({behavior:'smooth'}));
 $$('.ap').forEach(b=>b.onclick=()=>{$('#ca').value=b.dataset.ap+': ';$('#agendar').scrollIntoView({behavior:'smooth'});$('#ca').focus({preventScroll:true})});
 $('#cd').min=hoje();
