@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta name="robots" content="noindex">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#0F2250">
+<title>Meu Aparelho - Eletrônica Express</title>
+<link rel="icon" href="../../img/logo.png"><link rel="apple-touch-icon" href="../../img/logo.png">
+<style>
+:root{--a:#0F2250;--b:#1B3874;--c:#153B7D;--w:#FCFBFE;--r:#E83D4B;--g:#128C4A;--l:#EEF3FB;--t:#4A5C85;color-scheme:light}
+*{box-sizing:border-box}body{margin:0;background:var(--l);color:var(--a);font:16px/1.45 system-ui,-apple-system,sans-serif}
+[hidden]{display:none!important}
+header{background:var(--a);color:var(--w);padding:14px 16px;display:flex;gap:12px;align-items:center}
+header img{width:48px;height:48px;border-radius:50%}header b{font-style:italic;font-size:20px;display:block}header span{font-size:13px;opacity:.8}
+main{max-width:720px;margin:auto;padding:14px 16px 40px}
+h1{font-size:26px;font-style:italic;line-height:1.15;margin:6px 0 14px}h2{font-size:19px;font-style:italic;margin:22px 0 10px}h3{margin:0;font-size:17px}
+.card{background:#fff;border-radius:16px;padding:16px;margin-bottom:12px;box-shadow:0 1px 4px #0f22501a}
+label{display:block;font-weight:700;font-size:14px;margin:10px 0 4px}
+input,select{width:100%;min-width:0;padding:12px;border:1.5px solid #B9C8E4;border-radius:10px;font:16px system-ui;background:#fff;color:var(--a)}
+button,.btn{cursor:pointer;display:inline-block;padding:12px 14px;border:2px solid var(--b);border-radius:12px;background:var(--b);color:#fff;font:700 15px system-ui;text-align:center;text-decoration:none}
+.sec{background:#fff;color:var(--b)}.zap{background:var(--g);border-color:var(--g);color:#fff}.full{display:block;width:100%;margin-top:12px}
+.row{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}.row>*{flex:1 1 120px}
+.big{display:grid;gap:12px;grid-template-columns:1fr 1fr}.big button{padding:18px 10px;font-size:17px;border-radius:16px}
+.big svg{display:block;width:34px;height:34px;margin:0 auto 8px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.aps{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ap{background:#fff;color:var(--a);border:0;padding:0;overflow:hidden;box-shadow:0 1px 4px #0f22501a}
+.ap img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#E3ECFB}.ap b{display:block;padding:10px}
+.vaga{display:flex;gap:10px;align-items:center;padding:11px 12px;border-radius:10px;margin-top:6px;border-left:8px solid;font-size:14px;color:#14213d}.vaga b{flex:0 0 46px}
+.livre{background:#E2F6E9;border-color:#1E9E55}.espera{background:#FFF4C2;border-color:#E0A800}.ocup{background:#FDE3E5;border-color:#D62839}
+.tag.espera,.tag.ocup{border-left:0;color:#14213d}.alerta{background:#FFF4C2;border:2px solid #E0A800;color:#14213d;width:100%;margin-bottom:12px}
+.small{font-size:13px;color:var(--t)}.red{color:var(--r);font-weight:700}
+.tag{display:inline-block;margin:8px 0;padding:4px 12px;border-radius:99px;background:#E3ECFB;font-weight:700;font-size:14px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.num{background:#fff;border-radius:14px;padding:12px 6px;text-align:center;font-size:13px}.num b{display:block;font-size:clamp(16px,5vw,24px);overflow-wrap:anywhere}.num{min-width:0}
+nav{display:flex;gap:6px;overflow-x:auto;margin-bottom:12px}nav button{flex:1 0 auto;background:#fff;color:var(--b);padding:10px 12px}nav button[aria-pressed=true]{background:var(--b);color:#fff}
+ol{list-style:none;padding:0;margin:14px 0 0}ol li{padding:8px 0 8px 34px;position:relative;color:#7785A6}
+ol li::before{content:"";position:absolute;left:3px;top:11px;width:17px;height:17px;border-radius:50%;border:2px solid #B9C8E4}
+ol li.ok{color:var(--a)}ol li.ok::before{background:var(--b);border-color:var(--b)}ol li.now{font-weight:800;font-size:19px}
+summary{font-weight:700;font-size:16px;cursor:pointer}
+footer{text-align:center;padding:10px 16px 36px}footer button{background:none;border:0;color:var(--t);text-decoration:underline;font-weight:400}
+#toast{position:fixed;left:12px;right:12px;bottom:12px;max-width:600px;margin:auto;background:var(--a);color:#fff;padding:14px;border-radius:12px;box-shadow:0 4px 16px #0006;z-index:9}
+#toast.erro{background:#8E1622}
+
+/* visual de app de banco */
+body{background:#F2F4F8;padding-bottom:84px}
+header{background:linear-gradient(135deg,#0F2250,#153B7D);padding:16px 18px}
+main{max-width:520px;padding:0 16px 24px}
+.card{border-radius:20px;box-shadow:0 2px 12px #0f225014}
+button,.btn{border-radius:99px}input,select{border-radius:14px}
+h2{font-style:normal;font-size:18px}
+.hero{margin:0 -16px;background:#153B7D;border-radius:0 0 28px 28px;overflow:hidden}
+.hero img{width:100%;height:auto;display:block}
+.ola{position:relative;z-index:2;margin:-24px 6px 16px;background:#fff;border-radius:18px;padding:11px 14px;text-align:center;box-shadow:0 8px 22px #0f22502e}
+.ola b{display:block;font-size:15px}.ola span{display:block;font-size:12.5px;color:var(--t)}
+header{position:relative;z-index:3;box-shadow:0 4px 14px #0f225040}
+.atalhos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:4px 0 8px}
+.atalhos button,.atalhos a,#abas button{background:none;border:0;color:var(--a);padding:4px 0;font:600 12.5px system-ui;text-decoration:none;text-align:center;border-radius:14px}
+.atalhos i,#abas i{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 6px;border-radius:50%;background:#fff;box-shadow:0 2px 10px #0f22501f;color:var(--b)}
+svg.ic{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.promo{display:block;width:100%;border-radius:20px;margin:6px 0 4px}
+.aps{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -16px;padding:2px 16px 8px}
+.ap{flex:0 0 146px;box-shadow:0 6px 18px #0f225024;scroll-snap-align:start;border-radius:20px;text-align:left}.ap img{aspect-ratio:1;object-fit:contain;background:#fff}.ap b{padding:10px 12px}
+#res,#ver,#agendar,#consertos{scroll-margin-top:12px}
+#flut{position:fixed;right:14px;bottom:calc(72px + env(safe-area-inset-bottom));z-index:6;display:flex;align-items:center;gap:8px;background:#128C4A;color:#fff;font:700 16px system-ui;text-decoration:none;padding:13px 18px;border-radius:30px;box-shadow:0 4px 16px #0f225055}
+#flut svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}#flut[hidden]{display:none}
+.marcas{margin-top:6px;font-size:13px;color:var(--t)}
+#barra{position:fixed;left:0;right:0;bottom:0;background:#fff;box-shadow:0 -2px 14px #0f225022;display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:5}
+#barra button{background:none;border:0;color:var(--t);padding:2px 6px;font:600 11.5px system-ui}#barra svg{display:block;margin:0 auto 3px}#barra button:active{color:var(--b)}
+#toast{bottom:92px}
+#abas{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));overflow:visible;margin-bottom:14px}
+#abas button[aria-pressed=true]{background:none;color:var(--b);font-weight:800}#abas button[aria-pressed=true] i{background:var(--b);color:#fff}
+#saldo{margin:14px 0;background:#fff}
+#saldo .v{font-size:32px;font-weight:800;margin:4px 0}#saldo button{background:none;border:0;color:var(--b);padding:4px 0}
+.nums .num{border-radius:18px}
+#vinheta{position:fixed;inset:0;z-index:20;background:#0F2250;overflow:hidden;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:14px;padding:16px;animation:sai .4s 2.8s forwards}
+#vinheta img{width:100%;max-width:420px;max-height:68vh;object-fit:contain;border-radius:22px;animation:entra .9s ease-out both}
+#vinheta b{color:#fff;font:italic 800 24px system-ui;text-align:center;animation:entra .8s .2s both}
+#vinheta p{margin:0;background:#fff;color:#0F2250;border-radius:99px;padding:11px 18px;font:800 15px system-ui;animation:entra .6s .7s both}
+@keyframes entra{from{opacity:0;transform:translateX(40px) scale(1.04)}to{opacity:1;transform:none}}@keyframes sai{to{opacity:0}}
+#pular{position:absolute;top:12px;right:12px;background:#0008;border:0;padding:8px 16px}
+input[type=date]{-webkit-appearance:none;appearance:none;min-height:48px;display:block}input[type=date]::-webkit-date-and-time-value{text-align:left}
+@media (prefers-reduced-motion:reduce){#vinheta{display:none}}
+</style></head><body>
+<div id="vinheta" role="dialog" aria-label="Abertura da Eletrônica Express">
+<b>Eletrônica Express</b>
+<img src="../img/cena.jpg" alt="Mascotes buscando uma TV na casa do cliente em um carro prata">
+<p>Buscamos na sua casa, de graça</p>
+<button type="button" id="pular">Pular</button>
+</div>
+<header><img src="../../img/logo.png" alt="Logo da Eletrônica Express"><div><b>Eletrônica Express</b><span>Guaraciaba do Norte, CE</span></div></header>
+<main>
+
+<div id="cliente">
+<div class="hero" id="topo"><img src="../img/topo.jpg" alt="Mascotes da Eletrônica Express com uma TV e o carro da retirada"></div>
+<div class="ola"><b>Oi! Seu aparelho está em boas mãos.</b><span>Buscamos em casa, de graça</span></div>
+<div class="atalhos">
+<button type="button" data-ir="ver"><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></i>Acompanhar</button>
+<button type="button" data-ir="agendar"><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg></i>Retirada</button>
+<button type="button" data-ir="consertos"><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 6a4 4 0 0 0-5 5l-6 6 3 3 6-6a4 4 0 0 0 5-5l-3 3-3-3z"/></svg></i>Consertos</button>
+<a href="https://wa.me/5588981621685"><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.5-4A8 8 0 1 1 8 18.5z"/></svg></i>WhatsApp</a>
+</div>
+<h2 id="consertos">Consertamos todas as marcas</h2>
+<p class="small">Toque no seu aparelho para pedir que a gente busque.</p>
+<div class="aps"><button type="button" class="ap" data-ap="Televisor"><img src="../img/tv.jpg" alt="" loading="lazy"><b>Televisor</b></button><button type="button" class="ap" data-ap="Ventilador"><img src="../img/ventilador.jpg" alt="" loading="lazy"><b>Ventilador</b></button><button type="button" class="ap" data-ap="Air fryer"><img src="../img/airfryer.jpg" alt="" loading="lazy"><b>Air fryer</b></button><button type="button" class="ap" data-ap="Som"><img src="../img/som.jpg" alt="" loading="lazy"><b>Som</b></button><button type="button" class="ap" data-ap="Micro-ondas"><img src="../img/microondas.jpg" alt="" loading="lazy"><b>Micro-ondas</b></button><button type="button" class="ap" data-ap="Liquidificador"><img src="../img/liquidificador.jpg" alt="" loading="lazy"><b>Liquidificador</b></button><button type="button" class="ap" data-ap="Rádio"><img src="../img/radio.jpg" alt="" loading="lazy"><b>Rádio</b></button></div>
+
+<div class="card marcas"><span>Seja qual for a marca, traga para a gente. Também somos assistência autorizada Mondial, Mallory, Aiwa, HQ e Multilaser.</span></div>
+<h2 id="ver">Acompanhe seu conserto</h2>
+<form class="card" id="fver">
+<label for="cod">Código do seu comprovante</label><input id="cod" required placeholder="EX-A1B2C3" autocapitalize="characters" autocomplete="off">
+<label for="fim">4 últimos números do seu telefone</label><input id="fim" required inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="1234">
+<button class="full">Ver meu aparelho</button>
+</form>
+<div id="res" aria-live="polite"></div>
+
+<h2 id="agendar">Buscamos seu aparelho em casa, de graça</h2>
+<form class="card" id="fcol">
+<label for="cn">Seu nome</label><input id="cn" required minlength="2" maxlength="80" autocomplete="name">
+<label for="ct">WhatsApp com DDD</label><input id="ct" required inputmode="tel" autocomplete="tel" placeholder="(88) 90000-0000">
+<label for="ce">Endereço (rua, número, bairro, cidade)</label><input id="ce" required minlength="5" maxlength="200" autocomplete="street-address">
+<label for="ca">Aparelho e o que está acontecendo</label><input id="ca" required minlength="2" maxlength="120" placeholder="TV LG não liga">
+<div class="row"><div><label for="cd">Dia</label><input id="cd" type="date" required></div><div><label for="ch">Horário livre</label><select id="ch" required><option value="">Escolha o dia</option></select></div></div>
+<button class="full">Pedir retirada</button>
+<p class="small">Usamos seus dados só para buscar e consertar o aparelho.</p>
+</form>
+<div id="pedido" aria-live="polite"></div>
+<a class="btn zap full" href="https://wa.me/5588981621685">Falar no WhatsApp</a>
+</div>
+
+<div id="entrar" hidden>
+<form class="card" id="flog">
+<h3>Área da loja</h3>
+<label for="em">E-mail</label><input id="em" type="email" required autocomplete="username">
+<label for="se">Senha</label><input id="se" type="password" required autocomplete="current-password">
+<button class="full">Entrar</button>
+</form>
+</div>
+
+<div id="loja" hidden>
+<div id="saldo" class="card"></div><nav id="abas"></nav>
+<div id="painel"></div>
+<div class="card"><button type="button" class="sec full" id="copia">Baixar cópia dos dados</button><p class="small" id="copiaquando"></p></div>
+</div>
+</main>
+<a id="flut" href="https://wa.me/5588981621685?text=Ol%C3%A1!%20Quero%20falar%20com%20a%20Eletr%C3%B4nica%20Express." rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.4-4A8 8 0 1 1 8.2 18.8z"/></svg>WhatsApp</a>
+<nav id="barra" aria-label="Atalhos">
+<button type="button" data-nav="topo"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9H4z"/><path d="M10 20v-6h4v6"/></svg>Início</button>
+<button type="button" data-nav="ver"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Meu aparelho</button>
+<button type="button" data-nav="agendar"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg>Retirada</button>
+</nav>
+<footer><button type="button" id="alternar" hidden></button></footer>
+<div id="toast" role="status" hidden></div>
+<script>
+const URL_='https://qfqgqgdnezeovhlyplpc.supabase.co',KEY='sb_publishable_B01-GWA5bTjfAMLwHIFc-g_7_MuFt0M';
+const ET=['Recebido','Em análise','Aguardando sua aprovação','Consertando','Pronto para entrega','Entregue'];
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const hoje=()=>new Date().toLocaleDateString('en-CA',{timeZone:'America/Fortaleza'});
+const dia=d=>d?d.split('-').reverse().join('/'):'';
+const quando=c=>c.hora?c.hora.slice(0,5):c.periodo;
+const reais=v=>Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const num=s=>{s=String(s).trim().replace(/[R$\s]/g,'');if(!s)return null;if(s.includes(','))s=s.replace(/\./g,'').replace(',','.');const n=Number(s);if(!isFinite(n)||n<0)throw Error('Valor inválido. Use, por exemplo, 150,00');return n};
+const fone=s=>{let n=String(s).replace(/\D/g,'');if(n.length>11&&n.startsWith('55'))n=n.slice(2);if(n.length<10||n.length>11)throw Error('Confira o telefone com DDD');return n};
+const zap=(t,m)=>'https://wa.me/55'+t+'?text='+encodeURIComponent(m);
+let ses=null;try{ses=JSON.parse(localStorage.getItem('ee-sessao'))}catch(e){}
+function guardar(s){ses=s;try{s?localStorage.setItem('ee-sessao',JSON.stringify(s)):localStorage.removeItem('ee-sessao')}catch(e){}}
+let tt;function aviso(m,erro){const t=$('#toast');t.textContent=m;t.className=erro?'erro':'';t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,6000)}
+async function req(caminho,{method='GET',body,extra}={},tentou){
+  const h={apikey:KEY,'Content-Type':'application/json',...extra};
+  if(ses)h.Authorization='Bearer '+ses.access_token;
+  const r=await fetch(URL_+caminho,{method,headers:h,body:body?JSON.stringify(body):undefined}).catch(()=>{throw Error('Sem internet. Tente de novo.')});
+  if(r.status===401&&ses&&!tentou){await renovar();return req(caminho,{method,body,extra},true)}
+  const tx=await r.text(),d=tx?JSON.parse(tx):null;
+  if(!r.ok){const m=d&&(d.message||d.msg||d.error_description)||'';
+    if(m.includes('produtos_quantidade_check'))throw Error('Não há essa quantidade no estoque');
+    if(m.includes('fichas_check'))throw Error('Coloque o orçamento antes de avançar');
+    if(m.includes('Invalid login'))throw Error('E-mail ou senha incorretos');
+    throw Error(m||'Algo deu errado. Tente de novo.')}
+  return d}
+async function renovar(){
+  const r=await fetch(URL_+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:ses.refresh_token})});
+  if(!r.ok){guardar(null);mostrar('entrar');throw Error('Entre novamente')}
+  guardar(await r.json())}
+const PASSO=['Recebemos o seu aparelho.','Estamos descobrindo o defeito.','Falta você aprovar o orçamento. Fale com a gente.','O conserto está sendo feito.','Pode buscar, ou pedir que a gente leve.','Entregue. Obrigado pela confiança!'];
+const tentar=f=>async e=>{if(e.type==='submit')e.preventDefault();const b=e.submitter||(e.type==='click'&&e.target.closest('button[data-a],button#alternar'));if(b)b.disabled=true;try{await f(e)}catch(x){aviso(x.message,true)}finally{if(b)b.disabled=false}};
+
+function mostrar(v){$('#flut').hidden=v!=='cliente';$('#barra').hidden=v==='loja';for(const i of['cliente','entrar','loja'])$('#'+i).hidden=i!==v;$('#alternar').hidden=v==='cliente';$('#alternar').textContent=v==='loja'?'Sair':'Voltar';scrollTo(0,0)}
+$$('[data-ir]').forEach(b=>b.onclick=()=>$('#'+b.dataset.ir).scrollIntoView({behavior:'smooth'}));
+$$('.ap').forEach(b=>b.onclick=()=>{$('#ca').value=b.dataset.ap+': ';$('#agendar').scrollIntoView({behavior:'smooth'});$('#ca').focus({preventScroll:true})});
+$('#cd').min=hoje();
+const HORAS=['08:00','09:00','10:00','11:00','14:00','15:00','16:00','17:00'];
+const horasDe=d=>new Date(d+'T12:00').getDay()===6?HORAS.filter(h=>h<'14:00'):HORAS;
+let pedidoHoras=0;
+async function livres(){
+  const d=$('#cd').value,s=$('#ch'),n=++pedidoHoras,so=t=>s.innerHTML=`<option value="">${t}</option>`;
+  if(!d)return so('Escolha o dia');
+  if(d<hoje())return so('Esse dia já passou');
+  if((new Date(d)-new Date(hoje()))/864e5>60)return so('Só até 60 dias');
+  if(new Date(d+'T12:00').getDay()===0)return so('Domingo não tem');
+  so('Carregando...');
+  try{const r=await req('/rest/v1/rpc/horarios_ocupados',{method:'POST',body:{p_dia:d}});if(n!==pedidoHoras)return;
+    const agora=new Date().toLocaleTimeString('pt-BR',{timeZone:'America/Fortaleza',hour:'2-digit',minute:'2-digit',hourCycle:'h23'});
+    const l=horasDe(d).filter(h=>!(r||[]).includes(h)&&(d!==hoje()||h>agora));
+    if(!l.length)return so('Dia cheio, escolha outro');
+    s.innerHTML='<option value="">Escolha</option>'+l.map(h=>`<option>${h}</option>`).join('')
+  }catch(x){if(n===pedidoHoras){so('Toque no dia de novo');aviso(x.message,true)}}}
+$('#cd').onchange=livres;
+{const v=$('#vinheta'),fim=()=>v.remove();$('#pular').onclick=fim;let visto;try{visto=sessionStorage.getItem('ee-vinheta');sessionStorage.setItem('ee-vinheta','1')}catch(e){}if(visto)fim();else setTimeout(fim,3200)}
+$$('[data-nav]').forEach(b=>b.onclick=e=>{const d=b.dataset.nav;
+  if($('#cliente').hidden){if(!$('#loja').hidden){scrollTo({top:0,behavior:'smooth'});return}mostrar('cliente')}$('#'+d).scrollIntoView({behavior:'smooth'})});
+$('#fver').onsubmit=tentar(async()=>{
+  const [f]=await req('/rest/v1/rpc/consultar_ficha',{method:'POST',body:{p_codigo:$('#cod').value.toUpperCase().replace(/[^A-Z0-9]/g,'').replace(/^(EX)?/,'EX-'),p_final:$('#fim').value}});
+  setTimeout(()=>$('#res').scrollIntoView({behavior:'smooth',block:'start'}),60);
+  $('#res').innerHTML=!f?'<div class="card red">Não encontrei. Confira o código e os 4 números.</div>':
+  `<div class="card"><h3>${esc(f.aparelho)}</h3><p style="margin:6px 0;font-weight:700">${PASSO[f.status]}</p><div class="small">Código ${esc(f.codigo)} · previsão ${dia(f.previsao)}</div>${f.orcamento!=null?`<span class="tag">Orçamento ${reais(f.orcamento)}</span>`:''}<ol>${ET.map((e,i)=>`<li class="${i<f.status?'ok':i===f.status?'ok now':''}">${e}</li>`).join('')}</ol><a class="btn zap full" target="_blank" rel="noopener" href="${esc('https://wa.me/5588981621685?text='+encodeURIComponent(`Olá! Quero falar sobre o aparelho ${f.codigo}.`))}">${f.status===2?'Responder o orçamento':'Falar sobre este aparelho'}</a></div>`});
+$('#fcol').onsubmit=tentar(async()=>{
+  $('#pedido').innerHTML='';
+  const d={p_nome:$('#cn').value,p_telefone:fone($('#ct').value),p_endereco:$('#ce').value,p_aparelho:$('#ca').value,p_dia:$('#cd').value,p_hora:$('#ch').value};
+  try{await req('/rest/v1/rpc/agendar_retirada',{method:'POST',body:d})}catch(x){livres();throw x}
+  const m=`Olá! Pedi a retirada pelo app.\nNome: ${d.p_nome}\nWhatsApp: ${d.p_telefone}\nAparelho: ${d.p_aparelho}\nEndereço: ${d.p_endereco}\nDia: ${dia(d.p_dia)} às ${d.p_hora}`;
+  $('#fcol').reset();livres();
+  $('#pedido').innerHTML=`<div class="card"><h3>Pedido registrado</h3><p class="small">O WhatsApp vai abrir. Toque em enviar. Se não abrir, use o botão.</p><a class="btn zap full" href="${esc(zap('88981621685',m))}">Avisar a loja pelo WhatsApp</a></div>`;
+  aviso('Horário reservado. Envie a mensagem no WhatsApp.');
+  location.href=zap('88981621685',m)});
+
+$('#alternar').onclick=tentar(async()=>{
+  if(!$('#loja').hidden){guardar(null);D=null;$('#painel').innerHTML='';mostrar('cliente')}
+  else if(!$('#entrar').hidden)mostrar('cliente');
+  else if(ses)await abrir();else mostrar('entrar')});
+function quandoCopiou(){let u;try{u=localStorage.getItem('ee-copia')}catch(e){}$('#copiaquando').textContent=(u?'Última cópia neste aparelho: '+dia(u)+'. ':'Nenhuma cópia feita neste aparelho. ')+'Faça uma por semana e guarde em local seguro: tem dados de clientes.'}
+$('#copia').onclick=async()=>{const b=$('#copia');b.disabled=true;try{await carregar();
+  const l=document.createElement('a');l.href=URL.createObjectURL(new Blob([JSON.stringify({feita_em:new Date().toISOString(),...D},null,1)],{type:'application/json'}));l.download='copia-eletronica-express-'+hoje()+'.json';document.body.append(l);l.click();l.remove();
+  try{localStorage.setItem('ee-copia',hoje())}catch(e){}quandoCopiou()}catch(x){aviso(x.message,true)}finally{b.disabled=false}};
+const pelaEquipe=()=>{if(location.hash==='#equipe'&&$('#loja').hidden&&$('#entrar').hidden)$('#alternar').click()};
+addEventListener('hashchange',pelaEquipe);
+$('#flog').onsubmit=tentar(async()=>{
+  guardar(null);
+  guardar(await req('/auth/v1/token?grant_type=password',{method:'POST',body:{email:$('#em').value,password:$('#se').value}}));
+  $('#se').value='';await abrir()});
+
+let D=null,aba='Fichas',busca='';
+async function carregar(){
+  const g=async t=>{const tudo=[];for(;;){const p=await req('/rest/v1/'+t+'&limit=1000&offset='+tudo.length);tudo.push(...p);if(p.length<1000)return tudo}};
+  const [fichas,coletas,entradas,produtos]=await Promise.all([g('fichas?select=*&order=criado_em.desc'),g('coletas?select=*&order=dia.asc,hora.asc,criado_em.asc'),g('entradas?select=*&order=data.desc'),g('produtos?select=*&order=nome.asc')]);
+  D={fichas,coletas,entradas,produtos}}
+async function abrir(){
+  const eu=await req('/rest/v1/equipe?select=nome');
+  if(!eu.length){guardar(null);mostrar('entrar');throw Error('Este e-mail não faz parte da equipe')}
+  await carregar();quandoCopiou();mostrar('loja');desenhar()}
+const pago=id=>D.entradas.filter(e=>!e.cancelado&&e.ficha_id===id).reduce((s,e)=>s+ +e.valor,0);
+const falta=f=>Math.max(0,+(f.orcamento||0)-pago(f.id));
+const atrasada=f=>f.status<4&&f.previsao<hoje();
+const nums=a=>`<div class="nums">${a.map(([n,r,v])=>`<div class="num"><b${v?' class="red"':''}>${n}</b>${r}</div>`).join('')}</div>`;
+const forma='<select name="forma" aria-label="Forma de pagamento"><option>Pix</option><option>Dinheiro</option><option>Cartão</option></select>';
+const campo=(n,r,x='')=>`<label>${r}<input name="${n}" ${x}></label>`;
+const vazio=t=>`<p class="small">${t}</p>`;
+
+const amanhaUtil=()=>{const d=new Date(hoje()+'T12:00');if(d.getDay()===0)d.setDate(d.getDate()+1);return d.toLocaleDateString('en-CA')};
+let diaAg=null;
+function lista(){
+  const d=diaAg,dom=new Date(d+'T12:00').getDay()===0;
+  const dodia=D.coletas.filter(c=>c.dia===d&&c.situacao!=='Cancelada'),sem=dodia.filter(c=>!c.hora).length;
+  return(dom?vazio('Domingo não tem retirada.'):horasDe(d).map(h=>{const c=dodia.find(x=>x.hora&&x.hora.slice(0,5)===h);
+    const[cl,t]=!c?['livre','Livre']:c.situacao==='Nova'?['espera','Aguardando: '+esc(c.nome)]:['ocup','Ocupado: '+esc(c.nome)];
+    return`<div class="vaga ${cl}"><b>${h}</b><span>${t}</span></div>`}).join(''))+
+  (sem?`<p class="small">${sem} pedido(s) deste dia sem horário marcado.</p>`:'')}
+function vagas(){
+  if(!diaAg)diaAg=amanhaUtil();
+  return`<div class="card"><h3>Agenda</h3><input type="date" id="diaag" value="${diaAg}" aria-label="Dia da agenda">
+  <p class="small">Verde: livre · Amarelo: aguardando você confirmar com o cliente · Vermelho: ocupado</p><div id="vagas">${lista()}</div></div>`}
+function ics(c){
+  const ini=new Date(c.dia+'T'+c.hora.slice(0,5)+':00-03:00'),f=d=>d.toISOString().replace(/[-:]|\.\d{3}/g,''),t=v=>String(v).replace(/[\\;,]/g,'\\$&').replace(/\r?\n/g,'\\n');
+  return['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Eletronica Express//App//PT','BEGIN:VEVENT','UID:'+c.id+'@eletronicaexpress','DTSTAMP:'+f(new Date()),'DTSTART:'+f(ini),'DTEND:'+f(new Date(+ini+36e5)),
+    'SUMMARY:'+t('Retirada: '+c.aparelho+' - '+c.nome),'LOCATION:'+t(c.endereco),'DESCRIPTION:'+t('WhatsApp do cliente: '+c.telefone),
+    'BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:Retirada em 1 hora','TRIGGER:-PT1H','END:VALARM','END:VEVENT','END:VCALENDAR'].join('\r\n')}
+function agenda(c){
+  if(!c.hora)return'';
+  const h=c.hora.slice(0,5).replace(':',''),dt=c.dia.replace(/-/g,''),fim=String(+h.slice(0,2)+1).padStart(2,'0')+h.slice(2);
+  const u='https://calendar.google.com/calendar/render?'+new URLSearchParams({action:'TEMPLATE',text:'Retirada: '+c.aparelho+' - '+c.nome,dates:`${dt}T${h}00/${dt}T${fim}00`,ctz:'America/Fortaleza',location:c.endereco,details:'WhatsApp do cliente: '+c.telefone});
+  return`<div class="row"><button type="button" class="sec" data-a="ics">Calendário do iPhone</button><a class="btn sec" target="_blank" rel="noopener" href="${esc(u)}">Google Agenda (Android)</a></div>`}
+
+const TELAS={
+Fichas(){
+  const ab=D.fichas.filter(f=>f.status<5);
+  return nums([[ab.length,'em aberto'],[D.fichas.filter(f=>f.status===4).length,'prontos'],[D.fichas.filter(atrasada).length,'atrasados',D.fichas.some(atrasada)]])+
+  `<details class="card" id="novo"><summary>+ Novo aparelho</summary><form data-f="nova">
+  ${campo('cliente','Nome do cliente','required maxlength="60"')}${campo('telefone','Telefone com DDD','required inputmode="tel"')}
+  ${campo('aparelho','Aparelho e marca','required maxlength="60"')}${campo('defeito','Defeito','maxlength="120"')}
+  ${campo('orcamento','Orçamento em R$ (pode ficar em branco)','inputmode="decimal"')}${campo('previsao','Previsão de entrega','type="date" required')}
+  <button class="full">Salvar ficha</button></form></details>
+  <input id="busca" placeholder="Procurar por nome ou código" aria-label="Procurar ficha" value="${esc(busca)}"><div id="lista" style="margin-top:12px">${listaFichas()}</div>`},
+Retiradas(){
+  const v=D.coletas.filter(c=>c.situacao==='Nova'||c.situacao==='Confirmada');
+  return vagas()+(v.map(c=>`<div class="card" data-id="${c.id}"><h3>${dia(c.dia)} · ${quando(c)}</h3><span class="tag ${c.situacao==='Nova'?'espera':'ocup'}">${c.situacao==='Nova'?'Aguardando confirmação':'Confirmada'}</span><div><b>${esc(c.nome)}</b> · ${esc(c.telefone)}</div><div>${esc(c.aparelho)}</div><div class="small">${esc(c.endereco)}</div>
+  <div class="row"><a class="btn zap" target="_blank" rel="noopener" href="${esc(zap(c.telefone,`Olá, ${c.nome}! Aqui é da Eletrônica Express. Recebemos seu pedido de retirada para ${dia(c.dia)}, ${c.hora?'às '+quando(c):'no período da '+c.periodo.toLowerCase()}. Podemos confirmar?`))}">Chamar no WhatsApp</a>
+  ${c.situacao==='Nova'?'<button data-a="col" data-v="Confirmada">Confirmar</button>':'<button data-a="colficha">Já busquei: criar ficha</button>'}<button class="sec" data-a="col" data-v="Cancelada">Cancelar</button></div>${agenda(c)}</div>`).join('')||vazio('Nenhum pedido de retirada agora.'))},
+Clientes(){
+  const m=new Map();for(const f of D.fichas){const c=m.get(f.telefone)||{n:f.cliente,t:f.telefone,q:0,d:0};c.q++;c.d+=f.status>=4?falta(f):0;m.set(f.telefone,c)}
+  return nums([[m.size,'clientes'],[D.fichas.length,'aparelhos'],[[...m.values()].filter(c=>c.q>1).length,'voltaram']])+
+  ([...m.values()].sort((a,b)=>a.n.localeCompare(b.n,'pt')).map(c=>`<div class="card"><h3>${esc(c.n)}</h3><div>${esc(c.t)} · ${c.q} aparelho(s)</div>${c.d?`<div class="red">Deve ${reais(c.d)}</div>`:''}<a class="btn zap full" target="_blank" rel="noopener" href="${esc(zap(c.t,'Olá! Aqui é da Eletrônica Express.'))}">WhatsApp</a></div>`).join('')||vazio('Os clientes aparecem quando você salvar a primeira ficha.'))},
+Caixa(){
+  const vale=D.entradas.filter(e=>!e.cancelado),meses={};for(const e of vale){const k=e.data.slice(0,7);meses[k]=(meses[k]||0)+ +e.valor}
+  const mes=hoje().slice(0,7),dev=D.fichas.filter(f=>f.status>=4&&falta(f)>0),tot=dev.reduce((s,f)=>s+falta(f),0);
+  return nums([[reais(meses[mes]),'entrou no mês'],[reais(tot),'falta receber',tot>0],[reais(vale.reduce((s,e)=>s+ +e.valor,0)),'total']])+
+  `<h2>Mês a mês</h2><div class="card">${Object.keys(meses).sort().reverse().map(k=>`<div>${k.split('-').reverse().join('/')}: <b>${reais(meses[k])}</b></div>`).join('')||'Nada registrado ainda.'}</div>
+  <h2>Quem está devendo</h2>${dev.map(f=>`<div class="card"><b>${esc(f.cliente)}</b> · ${esc(f.aparelho)}<div class="red">Falta ${reais(falta(f))}</div></div>`).join('')||vazio('Ninguém. Conta apenas aparelhos prontos ou entregues.')}
+  <h2>Últimas entradas</h2>${D.entradas.slice(0,30).map(e=>{const f=D.fichas.find(x=>x.id===e.ficha_id),p=D.produtos.find(x=>x.id===e.produto_id);return`<div class="card" data-id="${e.id}">${dia(e.data)} · <b>${reais(e.valor)}</b> · ${e.forma}<div class="small">${f?'Conserto: '+esc(f.cliente):p?`Venda: ${e.quantidade} × ${esc(p.nome)}`:''}</div>${e.cancelado?'<span class="tag">Cancelada</span>':'<div class="row"><button class="sec" data-a="estorno">Cancelar lançamento</button></div>'}</div>`}).join('')||vazio('Os pagamentos aparecem aqui.')}
+  <p class="small">Atenção: o que entra não é lucro. Faltam descontar peças e despesas.</p>`},
+Estoque(){
+  const b=D.produtos.filter(p=>p.quantidade<=p.minimo);
+  return nums([[D.produtos.length,'produtos'],[D.produtos.reduce((s,p)=>s+p.quantidade,0),'unidades'],[b.length,'acabando',b.length>0]])+
+  `<details class="card"><summary>+ Novo produto</summary><form data-f="produto">${campo('nome','Nome','required maxlength="60"')}${campo('quantidade','Quantidade','type="number" min="0" step="1" required')}${campo('minimo','Avisar quando chegar em','type="number" min="0" step="1" value="1" required')}${campo('custo','Quanto você paga (R$)','inputmode="decimal"')}${campo('preco','Preço de venda (R$)','inputmode="decimal"')}<button class="full">Salvar produto</button></form></details>`+
+  (D.produtos.map(p=>`<div class="card" data-id="${p.id}"><h3>${esc(p.nome)}</h3><div>${p.quantidade} em estoque${p.preco!=null?' · '+reais(p.preco):''}</div>${p.quantidade<=p.minimo?'<div class="red">Está acabando</div>':''}
+  <details><summary>Vender ou repor</summary><form data-f="venda"><div class="row"><input name="q" type="number" min="1" step="1" value="1" aria-label="Quantidade" required><input name="valor" inputmode="decimal" aria-label="Valor total recebido" placeholder="Valor recebido" value="${p.preco!=null?String(p.preco).replace('.',','):''}" required>${forma}</div><button class="full">Registrar venda</button></form>
+  <form data-f="repor"><div class="row"><input name="q" type="number" min="1" step="1" placeholder="Quantas chegaram" aria-label="Quantas chegaram" required><button class="sec">Repor</button></div></form></details></div>`).join('')||vazio('Cadastre o primeiro produto.'))}
+};
+function listaFichas(){
+  const q=busca.toLowerCase();
+  return D.fichas.filter(f=>q?(f.cliente+' '+f.codigo).toLowerCase().includes(q):f.status<5||falta(f)>0).map(f=>{
+  const msg=`Olá, ${f.cliente}! Aqui é da Eletrônica Express. Seu aparelho (${f.aparelho}) está: ${ET[f.status]}.${f.status===2?` O orçamento ficou em ${reais(f.orcamento)}. Posso consertar?`:''}${f.status<4?` Previsão: ${dia(f.previsao)}.`:''} Código para acompanhar: ${f.codigo}. ${location.origin+location.pathname}`;
+  return`<div class="card" data-id="${f.id}"><h3>${esc(f.aparelho)}</h3><div class="small">${esc(f.cliente)} · ${esc(f.telefone)} · ${esc(f.codigo)}</div>${f.defeito?`<div class="small">${esc(f.defeito)}</div>`:''}<span class="tag">${ET[f.status]}</span>${atrasada(f)?' <span class="red">Atrasado</span>':''}
+  <div>Previsão ${dia(f.previsao)}${f.orcamento!=null?` · ${reais(f.orcamento)} · ${falta(f)?'falta '+reais(falta(f)):'pago'}`:' · sem orçamento'}</div>
+  <div class="row">${f.status<5?`<button data-a="passo" data-v="1">${ET[f.status+1]} →</button>`:''}${f.status>0?'<button class="sec" data-a="passo" data-v="-1">Voltar etapa</button>':''}<a class="btn zap" target="_blank" rel="noopener" href="${esc(zap(f.telefone,msg))}">Avisar no WhatsApp</a></div>
+  <details><summary>Orçamento, previsão e pagamento</summary><form data-f="editar"><div class="row"><input name="orcamento" inputmode="decimal" placeholder="Orçamento R$" aria-label="Orçamento" value="${f.orcamento!=null?String(f.orcamento).replace('.',','):''}"><input name="previsao" type="date" aria-label="Previsão" value="${f.previsao}" required><button class="sec">Salvar</button></div></form>
+  <form data-f="receber"><div class="row"><input name="valor" inputmode="decimal" placeholder="Recebi R$" aria-label="Valor recebido" required>${forma}<button>Registrar pagamento</button></div></form></details></div>`}).join('')||vazio('Nenhuma ficha aqui.')}
+const ICONES={Fichas:'<path d="M14 6a4 4 0 0 0-5 5l-6 6 3 3 6-6a4 4 0 0 0 5-5l-3 3-3-3z"/>',Retiradas:'<path d="M3 7h11v9H3zM14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/>',Clientes:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-5 16-5 16 0"/>',Caixa:'<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="3"/>',Estoque:'<path d="M4 8l8-4 8 4v9l-8 4-8-4zM4 8l8 4 8-4M12 12v9"/>'};
+let ver=true;
+function saldo(){const m=hoje().slice(0,7),t=D.entradas.filter(e=>!e.cancelado&&e.data.startsWith(m)).reduce((s,e)=>s+ +e.valor,0),d=D.fichas.filter(f=>f.status>=4).reduce((s,f)=>s+falta(f),0);
+  $('#saldo').innerHTML=`<div class="small">Entrou este mês</div><div class="v">${ver?reais(t):'R$ ••••'}</div><div class="small">Falta receber: <b>${ver?reais(d):'••••'}</b></div><button type="button" id="olho">${ver?'Esconder valores':'Mostrar valores'}</button>`;
+  $('#olho').onclick=()=>{ver=!ver;saldo()}}
+function desenhar(){saldo();
+  const n=D.coletas.filter(c=>c.situacao==='Nova').length;
+  $('#abas').innerHTML=Object.keys(TELAS).map(k=>`<button type="button" data-aba="${k}" aria-pressed="${k===aba}"><i><svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONES[k]}</svg></i>${k}${k==='Retiradas'&&n?` (${n})`:''}</button>`).join('');
+  $('#painel').innerHTML=(n&&aba!=='Retiradas'?`<button type="button" class="alerta" data-ver>${n} pedido(s) de retirada aguardando. Toque para ver.</button>`:'')+TELAS[aba]()}
+$('#painel').addEventListener('click',e=>{if(e.target.closest('[data-ver]')){aba='Retiradas';const c=D.coletas.find(x=>x.situacao==='Nova');if(c)diaAg=c.dia;desenhar()}});
+$('#painel').addEventListener('change',e=>{if(e.target.id==='diaag'&&e.target.value){diaAg=e.target.value;$('#vagas').innerHTML=lista()}});
+setInterval(async()=>{
+  const ocupada=()=>$('#loja').hidden||!D||document.hidden||$('#painel details[open]')||document.activeElement?.matches('input,select');
+  if(ocupada())return;
+  const antes=new Set(D.coletas.map(c=>c.id));
+  try{await carregar()}catch(e){return}
+  if(ocupada())return;
+  const y=scrollY;desenhar();scrollTo(0,y);
+  if(D.coletas.some(c=>!antes.has(c.id)&&c.situacao==='Nova'))aviso('Novo pedido de retirada!')},60000);
+const gravar=async(tab,body,id)=>{await req('/rest/v1/'+tab+(id?'?id=eq.'+id:''),{method:id?'PATCH':'POST',body,extra:{Prefer:'return=minimal'}})};
+async function pronto(m){await carregar();desenhar();aviso(m)}
+$('#abas').onclick=tentar(async e=>{const b=e.target.closest('[data-aba]');if(!b)return;aba=b.dataset.aba;await carregar();desenhar()});
+$('#painel').addEventListener('input',e=>{if(e.target.id==='busca'){busca=e.target.value;$('#lista').innerHTML=listaFichas()}});
+$('#painel').addEventListener('submit',tentar(async e=>{
+  const fm=e.target,v=Object.fromEntries(new FormData(fm)),id=fm.closest('[data-id]')?.dataset.id,k=fm.dataset.f;
+  if(k==='nova'){await gravar('fichas',{cliente:v.cliente.trim(),telefone:fone(v.telefone),aparelho:v.aparelho.trim(),defeito:v.defeito.trim(),orcamento:num(v.orcamento),previsao:v.previsao});
+    if(fm.dataset.col)await gravar('coletas',{situacao:'Feita'},fm.dataset.col);await pronto('Ficha salva. Toque em "Avisar no WhatsApp" para mandar o código.')}
+  if(k==='editar'){await gravar('fichas',{orcamento:num(v.orcamento),previsao:v.previsao},id);await pronto('Salvo.')}
+  if(k==='receber'){const n=num(v.valor);if(!n)throw Error('Informe o valor recebido');await gravar('entradas',{valor:n,forma:v.forma,ficha_id:id});await pronto('Pagamento registrado.')}
+  if(k==='produto'){await gravar('produtos',{nome:v.nome.trim(),quantidade:+v.quantidade,minimo:+v.minimo,custo:num(v.custo),preco:num(v.preco)});await pronto('Produto salvo.')}
+  if(k==='venda'){const n=num(v.valor);if(!n)throw Error('Informe o valor recebido');await gravar('entradas',{valor:n,forma:v.forma,produto_id:id,quantidade:+v.q});await pronto('Venda registrada e estoque atualizado.')}
+  if(k==='repor'){await carregar();const p=D.produtos.find(x=>x.id===id);await gravar('produtos',{quantidade:p.quantidade+ +v.q},id);await pronto('Estoque atualizado.')}
+}));
+$('#painel').addEventListener('click',tentar(async e=>{
+  const b=e.target.closest('[data-a]');if(!b)return;const id=b.closest('[data-id]').dataset.id,a=b.dataset.a;
+  if(a==='ics'){const u=URL.createObjectURL(new Blob([ics(D.coletas.find(x=>x.id===id))],{type:'text/calendar;charset=utf-8'})),l=Object.assign(document.createElement('a'),{href:u,download:'retirada.ics'});document.body.append(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
+  if(a==='passo'){const f=D.fichas.find(x=>x.id===id);await gravar('fichas',{status:f.status+ +b.dataset.v},id);await pronto('Etapa atualizada. Avise o cliente pelo botão verde.')}
+  if(a==='col'){if(b.dataset.v==='Cancelada'&&!confirm('Cancelar este pedido?'))return;await gravar('coletas',{situacao:b.dataset.v},id);await pronto('Pedido atualizado.')}
+  if(a==='estorno'){if(!confirm('Cancelar este lançamento?'))return;await gravar('entradas',{cancelado:true},id);await pronto('Lançamento cancelado.')}
+  if(a==='colficha'){const c=D.coletas.find(x=>x.id===id);aba='Fichas';desenhar();const fm=$('#novo form');$('#novo').open=true;fm.dataset.col=id;fm.cliente.value=c.nome;fm.telefone.value=c.telefone;fm.aparelho.value=c.aparelho.slice(0,60);fm.previsao.focus()}
+}));
+pelaEquipe();
+</script>
+</body></html>
