@@ -332,6 +332,7 @@ const IC={
  Alerta:'<path d="M12 4 3 20h18z"/><path d="M12 10v4M12 17v.5"/>',
  Peca:'<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3"/>',
  Dinheiro:'<path d="M12 4v16M16 8c0-1.7-1.8-3-4-3s-4 1.3-4 3 1.8 3 4 3 4 1.3 4 3-1.8 3-4 3-4-1.3-4-3"/>',
+ Chave:'<circle cx="8" cy="15" r="4"/><path d="m11 12 8-8M16 7l3 3M14 9l2 2"/>',
  Zap:'<path d="M4 20l1.4-4A8 8 0 1 1 8.2 18.8z"/>'};
 const ic=k=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
 const linha=(i,t,s,d,x='',tom='')=>{const bt=x.includes('data-go');return`<${bt?'button type="button"':'div'} class="lin" ${x}><i class="${tom}">${ic(i)}</i><div><b>${t}</b><span>${s||''}</span></div><em class="${tom}">${d||''}</em></${bt?'button':'div'}>`};
@@ -469,6 +470,7 @@ Mais(){
   ${linha('Notas','Notas de serviço','Registro das notas emitidas',D.sql&&semNota().length?`<span class="pill verm">${semNota().length}</span>`:'›','data-go="Mais|Notas"')}
   ${linha('Auditoria','Auditoria','Quem fez o quê','›','data-go="Mais|Auditoria"')}
   ${linha('Copia','Baixar cópia dos dados','Faça uma por semana','›','data-go="copia"')}
+  ${linha('Chave','Trocar minha senha','Sem precisar de e-mail','›','data-go="Mais|Senha"')}
   ${linha('Sair','Sair','Encerrar neste aparelho','›','data-go="sair"')}</div><p class="small" id="copiaquando"></p>`}
 };
 
@@ -504,6 +506,8 @@ Notas(){
   <button type="button" class="sec full" data-a="copiarnota">Copiar dados para o portal</button>
   <form data-f="nota"><div class="sub">Já emiti no portal</div>${campo('numero','Número da nota','required maxlength="40"')}<div class="row">${campo('data','Data da emissão','type="date" required value="'+hoje()+'"')}${campo('valor','Valor da nota (R$)','inputmode="decimal" required value="'+dec(f.orcamento)+'"')}</div>${campo('doc','CPF ou CNPJ do cliente, se constou na nota (opcional)','inputmode="numeric" maxlength="18"')}<button class="full">Registrar nota</button></form></div></details></div>`).join('')||vazio('Nenhum serviço pronto sem nota.')}
   <h2>Registradas</h2><div class="lista">${ok.map(n=>{const f=D.fichas.find(x=>x.id===n.ficha_id);return linha('Notas','Nota '+esc(n.numero),(f?esc(f.cliente)+' · ':'')+dia(n.emitida_em),reais(n.valor))}).join('')||'<p class="small" style="padding:14px">Nenhuma ainda.</p>'}</div>`},
+Senha(){
+  return`<div class="card"><h3>Trocar minha senha</h3><p class="small">Use pelo menos 8 caracteres, com letras e números.</p><form data-f="senha"><label>Senha atual<input name="atual" type="password" required autocomplete="current-password"></label><label>Nova senha<input name="nova" type="password" required minlength="8" autocomplete="new-password"></label><label>Repita a nova senha<input name="nova2" type="password" required minlength="8" autocomplete="new-password"></label><button class="full">Salvar nova senha</button></form></div>`},
 Auditoria(){
   if(!D.sql)return aviso_sql();
   if(aud===null)return vazio('Carregando...');
@@ -587,6 +591,14 @@ $('#painel').addEventListener('submit',tentar(async e=>{
   if(k==='mov'){const n=num(v.valor);if(!n)throw Error('Informe o valor');await rpc('movimento_caixa',{p_tipo:v.tipo,p_valor:n,p_motivo:v.motivo.trim()});abertos.delete(v.tipo);await pronto(v.tipo==='sangria'?'Sangria registrada.':'Suprimento registrado.')}
   if(k==='fechar'){const d=num(v.d),p=num(v.p),c=num(v.c);if(d==null||p==null||c==null)throw Error('Informe os três valores (digite 0 se não houver)');
     await rpc('fechar_caixa',{p_turno:D.turno.id,p_contado:{Dinheiro:d,Pix:p,'Cartão':c},p_obs:v.obs||null});abertos.delete('fechar');await pronto('Caixa fechado.')}
+  if(k==='senha'){
+    if(v.nova!==v.nova2)throw Error('As duas senhas novas precisam ser iguais');
+    if(v.nova.length<8||!/[A-Za-z]/.test(v.nova)||!/\d/.test(v.nova))throw Error('Use pelo menos 8 caracteres, com letras e números');
+    const u=await req('/auth/v1/user');
+    const r=await fetch(URL_+'/auth/v1/token?grant_type=password',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({email:u.email,password:v.atual})}).catch(()=>{throw Error('Sem internet. Tente de novo.')});
+    if(!r.ok)throw Error('A senha atual está incorreta');
+    guardar(await r.json());await req('/auth/v1/user',{method:'PUT',body:{password:v.nova}});
+    fm.reset();aviso('Senha trocada com sucesso.')}
   if(k==='nota'){const n=num(v.valor);if(n==null)throw Error('Informe o valor da nota');await gravar('notas_servico',{ficha_id:id,numero:v.numero.trim(),emitida_em:v.data,valor:n,doc_tomador:(v.doc||'').replace(/\D/g,'')||null});abertos.delete('n'+id);await pronto('Nota registrada.')}
 }));
 async function aoClicar(e){
