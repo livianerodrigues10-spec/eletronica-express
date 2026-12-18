@@ -123,6 +123,21 @@ button.lin:active{background:#F2F5FB}
 #barraloja .pt{position:absolute;top:2px;right:calc(50% - 22px);min-width:17px;height:17px;border-radius:9px;background:var(--r);color:#fff;font-size:11px;line-height:17px;font-weight:800}
 .leg{font-size:13px;color:var(--t);margin:2px 2px 10px}
 summary:has(>.card){list-style:none}summary:has(>.card)::-webkit-details-marker{display:none}
+
+/* ===== tela de entrada da loja (estilo app de banco) ===== */
+#entrar{position:fixed;inset:0;z-index:8;background:linear-gradient(160deg,#0F2250 0%,#153B7D 100%);display:flex;flex-direction:column;overflow:auto}
+#entrar .topo{padding:44px 24px 26px;color:#FCFBFE;text-align:center}
+#entrar .topo img{width:88px;height:88px;border-radius:50%;box-shadow:0 8px 24px #0007}
+#entrar .topo h1{font-size:26px;font-style:normal;margin:16px 0 4px}
+#entrar .topo p{margin:0;opacity:.85;font-size:15px}
+#entrar .folha{flex:1;width:100%;max-width:520px;margin:0 auto;background:#fff;border-radius:28px 28px 0 0;padding:26px 22px calc(26px + env(safe-area-inset-bottom))}
+#entrar label{margin-top:14px}
+#entrar input{padding:15px 14px;font-size:17px;border-radius:14px}
+#entrar .senha{position:relative}#entrar .senha input{padding-right:92px}
+#entrar .senha button{position:absolute;right:6px;top:6px;bottom:6px;background:none;border:0;color:var(--b);padding:0 12px;font:700 14px system-ui}
+#entrar .grande{padding:16px;font-size:17px;margin-top:20px}
+#entrar .link{display:block;width:100%;background:none;border:0;color:var(--b);font:700 15px system-ui;padding:14px 0 4px;text-align:center}
+#entrar h2{margin:0 0 4px}
 .rodape-leg{text-align:center;font-size:13px;padding:6px 16px 0}.rodape-leg a{color:var(--t)}
 </style></head><body>
 <div id="vinheta" role="dialog" aria-label="Abertura da Eletrônica Express">
@@ -172,14 +187,24 @@ summary:has(>.card){list-style:none}summary:has(>.card)::-webkit-details-marker{
 
 
 <div id="entrar" hidden>
-<form class="card" id="flog">
-<h3>Área da loja</h3>
-<label for="em">E-mail</label><input id="em" type="email" required autocomplete="username">
-<label for="se">Senha</label><input id="se" type="password" required autocomplete="current-password">
-<button class="full">Entrar</button>
+<div class="topo"><img src="../../img/logo.png" alt="Logo da Eletrônica Express"><h1>Área da loja</h1><p>Entre para ver os aparelhos, o caixa e o estoque.</p></div>
+<div class="folha">
+<form id="flog">
+<label for="em">E-mail</label><input id="em" type="email" required autocomplete="username" inputmode="email" autocapitalize="none">
+<label for="se">Senha</label><div class="senha"><input id="se" type="password" required autocomplete="current-password"><button type="button" id="vsenha" aria-pressed="false" aria-label="Mostrar senha">Mostrar</button></div>
+<button class="full grande">Entrar</button>
+<button type="button" class="link" id="esqueci">Esqueci minha senha</button>
 </form>
+<form id="fnova" hidden>
+<h2>Criar nova senha</h2>
+<p class="small">Use pelo menos 8 caracteres, com letras e números.</p>
+<label for="ns">Nova senha</label><input id="ns" type="password" required minlength="8" autocomplete="new-password">
+<label for="ns2">Repita a nova senha</label><input id="ns2" type="password" required minlength="8" autocomplete="new-password">
+<button class="full grande">Salvar nova senha</button>
+</form>
+<button type="button" class="link" id="voltacli">‹ Voltar para o app do cliente</button>
 </div>
-
+</div>
 
 <div id="loja" hidden>
 <div id="saldo"></div>
@@ -581,6 +606,34 @@ async function aoClicar(e){
   if(a==='colficha'){const c=D.coletas.find(x=>x.id===id);aba='Serviços';sub=null;abertos.add('novo');desenhar();const fm=$('#painel form[data-f="nova"]');fm.dataset.col=id;fm.cliente.value=c.nome;fm.telefone.value=c.telefone;fm.aparelho.value=c.aparelho.slice(0,60);fm.previsao.focus()}
 }
 $('#loja').addEventListener('click',tentar(aoClicar));
+
+// ---------- entrada: mostrar senha, esqueci a senha e nova senha ----------
+$('#vsenha').onclick=()=>{const i=$('#se'),v=i.type==='password';i.type=v?'text':'password';$('#vsenha').textContent=v?'Ocultar':'Mostrar';$('#vsenha').setAttribute('aria-pressed',String(v));$('#vsenha').setAttribute('aria-label',v?'Ocultar senha':'Mostrar senha')};
+$('#voltacli').onclick=()=>mostrar('cliente');
+$('#esqueci').onclick=tentar(async()=>{
+  const em=$('#em').value.trim();
+  if(!em||!$('#em').checkValidity()){$('#em').focus();throw Error('Digite seu e-mail e toque de novo em "Esqueci minha senha"')}
+  guardar(null);
+  await req('/auth/v1/recover?redirect_to='+encodeURIComponent(location.origin+location.pathname),{method:'POST',body:{email:em}});
+  aviso('Se este e-mail faz parte da equipe, enviamos um link para criar nova senha. Veja também o spam.')});
+let recup=null;
+$('#fnova').onsubmit=tentar(async()=>{
+  const a=$('#ns').value,b=$('#ns2').value;
+  if(a!==b)throw Error('As duas senhas precisam ser iguais');
+  if(a.length<8||!/[A-Za-z]/.test(a)||!/\d/.test(a))throw Error('Use pelo menos 8 caracteres, com letras e números');
+  ses=recup;await req('/auth/v1/user',{method:'PUT',body:{password:a}});
+  guardar(recup);recup=null;$('#ns').value=$('#ns2').value='';
+  $('#fnova').hidden=true;$('#flog').hidden=false;
+  aviso('Senha criada.');await abrir()});
+function lerLink(){const h=new URLSearchParams(location.hash.slice(1));
+ if(h.get('type')==='recovery'&&h.get('access_token')){
+   recup={access_token:h.get('access_token'),refresh_token:h.get('refresh_token')||''};
+   history.replaceState(null,'',location.pathname+location.search);
+   $('#flog').hidden=true;$('#fnova').hidden=false;mostrar('entrar')}
+ else if(h.get('error')){
+   history.replaceState(null,'',location.pathname+location.search);
+   mostrar('entrar');aviso('Esse link venceu ou já foi usado. Toque em "Esqueci minha senha" para pedir outro.',true)}}
+addEventListener('hashchange',lerLink);lerLink();
 pelaEquipe();
 </script>
 </body></html>
