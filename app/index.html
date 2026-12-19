@@ -91,6 +91,7 @@ input[type=date]{-webkit-appearance:none;appearance:none;min-height:48px;display
 #saldo .falta{font-size:14px;color:#fff}
 .atalhos2{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:0 0 18px}
 .atalhos2 button{background:none;border:0;color:var(--a);padding:2px 0;font:600 12.5px system-ui;text-align:center}
+.atalhos2 button[aria-current=page]{font-weight:800}.atalhos2 button[aria-current=page] i{background:var(--b);color:#fff}
 .atalhos2 i{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 6px;border-radius:50%;background:#fff;box-shadow:0 2px 10px #0f22501f;color:var(--b)}
 #loja h2{font-size:17px;margin:20px 2px 8px}
 .lista{background:#fff;border-radius:20px;box-shadow:0 2px 12px #0f225014;overflow:hidden;margin-bottom:12px}
@@ -257,10 +258,11 @@ async function renovar(){
   const r=await fetch(URL_+'/auth/v1/token?grant_type=refresh_token',{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify({refresh_token:ses.refresh_token})});
   if(!r.ok){guardar(null);mostrar('entrar');throw Error('Entre novamente')}
   guardar(await r.json())}
+let V=false; // true = vendedor ou atendente: mercadorias, vendas, clientes e notas (a trava de verdade fica no banco)
 const PASSO=['Recebemos o seu aparelho.','Estamos descobrindo o defeito.','Falta você aprovar o orçamento. Fale com a gente.','O conserto está sendo feito.','Pode buscar, ou pedir que a gente leve.','Entregue. Obrigado pela confiança!'];
 const tentar=f=>async e=>{if(e.type==='submit')e.preventDefault();const b=e.submitter||(e.type==='click'&&e.target.closest('button[data-a],button#alternar'));if(b)b.disabled=true;try{await f(e)}catch(x){aviso(x.message,true)}finally{if(b)b.disabled=false}};
 
-function mostrar(v){$('#flut').hidden=v!=='cliente';$('#barra').hidden=v==='loja';$('#barraloja').hidden=v!=='loja';for(const i of['cliente','entrar','loja'])$('#'+i).hidden=i!==v;$('#alternar').hidden=v==='cliente';$('#alternar').textContent=v==='loja'?'Sair':'Voltar';scrollTo(0,0)}
+function mostrar(v){$('#flut').hidden=v!=='cliente';$('#barra').hidden=v==='loja';$('#barraloja').hidden=v!=='loja'||V;for(const i of['cliente','entrar','loja'])$('#'+i).hidden=i!==v;$('#alternar').hidden=v==='cliente';$('#alternar').textContent=v==='loja'?'Sair':'Voltar';scrollTo(0,0)}
 $$('[data-ir]').forEach(b=>b.onclick=()=>$('#'+b.dataset.ir).scrollIntoView({behavior:'smooth'}));
 $$('.ap').forEach(b=>b.onclick=()=>{$('#ca').value=b.dataset.ap+': ';$('#agendar').scrollIntoView({behavior:'smooth'});$('#ca').focus({preventScroll:true})});
 $('#cd').min=hoje();
@@ -311,7 +313,7 @@ $('#flog').onsubmit=tentar(async()=>{
   $('#se').value='';await abrir()});
 
 // ================= ÁREA DA LOJA =================
-let D=null,aba='Início',sub=null,busca='',nome='',aud=null,ver=true;
+let D=null,buscaV='',aba='Início',sub=null,busca='',nome='',aud=null,ver=true;
 const abertos=new Set();
 const rpc=(n,b)=>req('/rest/v1/rpc/'+n,{method:'POST',body:b});
 const SEMSQL=/schema cache|does not exist|Could not find/i;
@@ -341,6 +343,8 @@ const diahora=d=>new Date(d).toLocaleString('pt-BR',{timeZone:'America/Fortaleza
 const aviso_sql=()=>`<div class="aviso-sql"><b>Falta ativar as novidades no banco.</b><br>Rode o script <code>001_sistema_loja.sql</code> no Supabase. Até lá, peças na OS, caixa com fechamento, notas e auditoria ficam desligados.</div>`;
 
 async function carregar(){
+  if(V){const [produtos,vendas,fichas]=await Promise.all([rpc('produtos_loja',{}),rpc('minhas_vendas',{}),rpc('fichas_loja',{})]);
+    D={fichas,coletas:[],entradas:[],pecas:[],movs:[],turnos:[],cmov:[],notas:fichas.filter(f=>f.nota_numero).map(f=>({ficha_id:f.id,numero:f.nota_numero,emitida_em:f.nota_data,valor:f.nota_valor})),turno:null,calc:null,sql:true,produtos,vendas};return}
   const g=async(t,max=Infinity)=>{const tudo=[];for(;;){const p=await req('/rest/v1/'+t+'&limit=1000&offset='+tudo.length);tudo.push(...p);if(p.length<1000||tudo.length>=max)return tudo}};
   let sql=true;
   const novo=async(t,max)=>{try{return await g(t,max)}catch(e){if(SEMSQL.test(e.message)){sql=false;return[]}throw e}};
@@ -351,9 +355,10 @@ async function carregar(){
   const calc=turno?await rpc('caixa_calc',{p_turno:turno.id}):null;
   D={fichas,coletas,entradas,produtos,pecas,movs,turnos,cmov,notas,turno,calc,sql}}
 async function abrir(){
-  const eu=await req('/rest/v1/equipe?select=nome');
+  const eu=await req('/rest/v1/equipe?select=nome,papel');
   if(!eu.length){guardar(null);mostrar('entrar');throw Error('Este e-mail não faz parte da equipe')}
   nome=eu.length===1?String(eu[0].nome||'').split(' ')[0]:'';
+  V=eu[0].papel!=='dona';sub=null;buscaV='';if(V)aba='Início';
   await carregar();quandoCopiou();mostrar('loja');desenhar()}
 
 const pago=id=>D.entradas.filter(e=>!e.cancelado&&e.ficha_id===id).reduce((s,e)=>s+ +e.valor,0);
@@ -517,10 +522,11 @@ Auditoria(){
   return`<p class="leg">Registro permanente: ninguém consegue editar nem apagar. Não guarda telefone nem endereço.</p><div class="lista">${aud.map(a=>linha('Auditoria',(esc((a.email||'').split('@')[0])||'sistema')+' '+(A[a.acao]||a.acao)+' · '+(T[a.tabela]||esc(a.tabela)),esc(res(a.detalhes)),diahora(a.quando))).join('')||'<p class="small" style="padding:14px">Nada registrado ainda.</p>'}</div>`}
 };
 
+const msgCliente=f=>`Olá, ${f.cliente}! Aqui é da Eletrônica Express. Seu aparelho (${f.aparelho}) está: ${ET[f.status]}.${f.status===2?` O orçamento ficou em ${reais(f.orcamento)}. Posso consertar?`:''}${f.status<4?` Previsão: ${dia(f.previsao)}.`:''} Código para acompanhar: ${f.codigo}. ${location.origin+location.pathname.replace(/novo\/?(index\.html)?$/,'')}`;
 function listaFichas(){
   const q=busca.toLowerCase();
   return D.fichas.filter(f=>q?(f.cliente+' '+f.codigo).toLowerCase().includes(q):f.status<5||falta(f)>0).map(f=>{
-  const msg=`Olá, ${f.cliente}! Aqui é da Eletrônica Express. Seu aparelho (${f.aparelho}) está: ${ET[f.status]}.${f.status===2?` O orçamento ficou em ${reais(f.orcamento)}. Posso consertar?`:''}${f.status<4?` Previsão: ${dia(f.previsao)}.`:''} Código para acompanhar: ${f.codigo}. ${location.origin+location.pathname.replace(/novo\/?(index\.html)?$/,'')}`;
+  const msg=msgCliente(f);
   const pc=pecasDe(f.id),cp=custoPecas(f.id),nt=notaDe(f.id),k='f'+f.id;
   return`<div class="card os" data-id="${f.id}"><details data-k="${k}"${abre(k)}><summary>${linha('Serviços',esc(f.aparelho),esc(f.cliente)+' · '+ET[f.status]+(atrasada(f)?' · atrasado':''),f.orcamento!=null?reais(f.orcamento):'sem orçamento','',atrasada(f)?'verm':'')}</summary><div class="corpo">
   <div class="small">${esc(f.telefone)} · código ${esc(f.codigo)}${f.defeito?' · '+esc(f.defeito):''}</div>
@@ -538,13 +544,28 @@ function listaFichas(){
 function saldo(){const m=hoje().slice(0,7),t=D.entradas.filter(e=>!e.cancelado&&e.data.startsWith(m)).reduce((s,e)=>s+ +e.valor,0),d=D.fichas.filter(f=>f.status>=4).reduce((s,f)=>s+falta(f),0);
   $('#saldo').innerHTML=`<div class="ola2">Olá${nome?', '+esc(nome):''}</div><div class="small">Entrou este mês</div><div class="v">${ver?reais(t):'R$ ••••'}</div><div class="lin2"><span class="falta">Falta receber: <b>${ver?reais(d):'••••'}</b></span><button type="button" id="olho">${ver?'Esconder valores':'Mostrar valores'}</button></div>`;
   $('#olho').onclick=()=>{ver=!ver;saldo()}}
-function desenhar(){saldo();
+// ---------- tela do vendedor ----------
+function listaV(){const q=buscaV.toLowerCase();
+  if(sub==='Clientes')return D.fichas.filter(f=>(f.cliente+' '+f.codigo+' '+f.telefone+' '+f.aparelho).toLowerCase().includes(q)).map(f=>`<div class="card"><h3>${esc(f.cliente)}</h3><div>${esc(f.aparelho)} · ${esc(ET[f.status])}</div><div class="small">${esc(f.telefone)} · código ${esc(f.codigo)} · previsão ${dia(f.previsao)}${f.orcamento!=null?' · orçamento '+reais(f.orcamento):''}</div><a class="btn zap full" target="_blank" rel="noopener" href="${esc(zap(f.telefone,msgCliente(f)))}">Chamar no WhatsApp</a></div>`).join('')||vazio(q?'Nenhum cliente encontrado.':'Os clientes aparecem quando a loja cadastra um aparelho.');
+  return D.produtos.filter(p=>p.nome.toLowerCase().includes(q)).map(p=>`<div class="card" data-id="${p.id}"><h3>${esc(p.nome)}</h3><div>${p.preco!=null?'<b>'+reais(p.preco)+'</b> · ':''}${p.quantidade>0?p.quantidade+' em estoque':'<span class="red">Acabou</span>'}</div>
+  ${p.quantidade>0?dobra('v'+p.id,'Vender',`<form data-f="venda"><div class="row"><input name="q" type="number" min="1" max="${p.quantidade}" step="1" value="1" aria-label="Quantidade" required><input name="valor" inputmode="decimal" aria-label="Valor total recebido" placeholder="Valor total recebido" value="${p.preco!=null?dec(p.preco):''}" required>${forma}</div><p class="small">Confira o valor total se vender mais de um.</p><button class="full">Registrar venda</button></form>`):''}</div>`).join('')||vazio(q?'Nenhuma mercadoria com esse nome.':'Nenhuma mercadoria cadastrada ainda.')}
+function desenharV(){
+  const h=D.vendas.filter(v=>v.data===hoje()&&!v.cancelado);
+  $('#saldo').innerHTML=`<div class="ola2">Olá${nome?', '+esc(nome):''}</div><div class="small">Suas vendas hoje</div><div class="v">${h.length}</div>`;
+  const ab=(i,t,s)=>`<button type="button" data-go="Início|${s}"${(sub||'')===s?' aria-current="page"':''}><i>${ic(i)}</i>${t}</button>`;
+  const nav=`<div class="atalhos2">${ab('Estoque','Vender','')}${ab('Clientes','Clientes','Clientes')}${ab('Notas','Notas','Notas')}${ab('Chave','Senha','Senha')}</div>`;
+  if(sub==='Senha'||sub==='Notas'){$('#painel').innerHTML=nav+SUB[sub]();return}
+  if(sub==='Clientes'){$('#painel').innerHTML=nav+`<h2>Clientes</h2><input id="buscav" placeholder="Procurar por nome, código ou telefone" aria-label="Procurar cliente" value="${esc(buscaV)}"><div id="listav" style="margin-top:12px">${listaV()}</div>`;return}
+  $('#painel').innerHTML=nav+`<h2>Mercadorias</h2><input id="buscav" placeholder="Procurar mercadoria" aria-label="Procurar mercadoria" value="${esc(buscaV)}"><div id="listav" style="margin-top:12px">${listaV()}</div>
+  <h2>Minhas vendas</h2><p class="leg">Últimos 30 dias. Errou? Peça para a dona da loja cancelar.</p><div class="lista">${D.vendas.map(v=>linha('Dinheiro',v.quantidade+' × '+esc(v.produto),dia(v.data)+' · '+esc(v.forma)+(v.cancelado?' · cancelada':''),reais(v.valor))).join('')||'<p class="small" style="padding:14px">Nenhuma venda ainda.</p>'}</div>
+  <div class="lista">${linha('Sair','Sair','Encerrar neste aparelho','›','data-go="sair"')}</div>`}
+function desenhar(){if(V)return desenharV();saldo();
   const n=D.coletas.filter(c=>c.situacao==='Nova').length;
   $$('#barraloja button').forEach(b=>{const k=b.dataset.aba;b.setAttribute('aria-current',k===aba?'page':'false');const pt=b.querySelector('.pt');if(pt)pt.remove();if(k==='Mais'&&n)b.insertAdjacentHTML('beforeend',`<span class="pt">${n}</span>`)});
   $('#painel').innerHTML=TELAS[aba]();
   const cq=$('#copiaquando');if(cq)quandoCopiou()}
 async function ir(a,s){
-  aba=a;sub=s||null;
+  aba=a;sub=s||null;if(V)buscaV='';
   if(s==='novo'){sub=null;abertos.add('novo')}
   if(a==='Mais'&&s==='Auditoria'&&D.sql&&aud===null){desenhar();try{aud=await req('/rest/v1/auditoria?select=*&order=quando.desc&limit=200')}catch(e){aud=[];throw e}}
   else if(a==='Mais'&&s==='Auditoria'&&D.sql){try{aud=await req('/rest/v1/auditoria?select=*&order=quando.desc&limit=200')}catch(e){}}
@@ -568,7 +589,7 @@ setInterval(async()=>{
 const gravar=async(tab,body,id)=>{await req('/rest/v1/'+tab+(id?'?id=eq.'+id:''),{method:id?'PATCH':'POST',body,extra:{Prefer:'return=minimal'}})};
 async function pronto(m){await carregar();desenhar();aviso(m)}
 $('#barraloja').addEventListener('click',tentar(async e=>{const b=e.target.closest('[data-aba]');if(b)await ir(b.dataset.aba,null)}));
-$('#painel').addEventListener('input',e=>{if(e.target.id==='busca'){busca=e.target.value;$('#lista').innerHTML=listaFichas()}});
+$('#painel').addEventListener('input',e=>{if(e.target.id==='buscav'){buscaV=e.target.value;$('#listav').innerHTML=listaV()}if(e.target.id==='busca'){busca=e.target.value;$('#lista').innerHTML=listaFichas()}});
 const inteiro=(x,m)=>{const n=Number(x);if(!Number.isInteger(n)||n<0)throw Error(m||'Use um número inteiro');return n};
 $('#painel').addEventListener('submit',tentar(async e=>{
   const fm=e.target,v=Object.fromEntries(new FormData(fm)),id=fm.closest('[data-id]')?.dataset.id,k=fm.dataset.f;
@@ -585,7 +606,7 @@ $('#painel').addEventListener('submit',tentar(async e=>{
     abertos.delete('novoprod');await pronto('Produto salvo.')}
   if(k==='editprod'){await gravar('produtos',{minimo:inteiro(v.minimo),custo:num(v.custo),preco:num(v.preco)},id);await pronto('Preços salvos.')}
   if(k==='estq'){const q=inteiro(v.q,'Quantidade inválida');await rpc('movimentar_estoque',{p_produto:id,p_tipo:v.tipo,p_qtd:q,p_custo:v.tipo==='entrada'?num(v.custo):null,p_obs:v.obs||null});await pronto('Estoque atualizado.')}
-  if(k==='venda'){const n=num(v.valor);if(!n)throw Error('Informe o valor recebido');await gravar('entradas',{valor:n,forma:v.forma,produto_id:id,quantidade:inteiro(v.q)});await pronto('Venda registrada e estoque atualizado.')}
+  if(k==='venda'){const n=num(v.valor);if(!n)throw Error('Informe o valor recebido');if(V)await rpc('vender',{p_produto:id,p_qtd:inteiro(v.q),p_valor:n,p_forma:v.forma});else await gravar('entradas',{valor:n,forma:v.forma,produto_id:id,quantidade:inteiro(v.q)});abertos.delete('v'+id);await pronto('Venda registrada e estoque atualizado.')}
   if(k==='repor'){await carregar();const p=prodDe(id);await gravar('produtos',{quantidade:p.quantidade+inteiro(v.q)},id);await pronto('Estoque atualizado.')}
   if(k==='abrir'){const n=num(v.fundo);if(n==null)throw Error('Informe o troco da gaveta (pode ser 0)');await rpc('abrir_caixa',{p_fundo:n});await pronto('Caixa aberto.')}
   if(k==='mov'){const n=num(v.valor);if(!n)throw Error('Informe o valor');await rpc('movimento_caixa',{p_tipo:v.tipo,p_valor:n,p_motivo:v.motivo.trim()});abertos.delete(v.tipo);await pronto(v.tipo==='sangria'?'Sangria registrada.':'Suprimento registrado.')}
@@ -599,7 +620,7 @@ $('#painel').addEventListener('submit',tentar(async e=>{
     if(!r.ok)throw Error('A senha atual está incorreta');
     guardar(await r.json());await req('/auth/v1/user',{method:'PUT',body:{password:v.nova}});
     fm.reset();aviso('Senha trocada com sucesso.')}
-  if(k==='nota'){const n=num(v.valor);if(n==null)throw Error('Informe o valor da nota');await gravar('notas_servico',{ficha_id:id,numero:v.numero.trim(),emitida_em:v.data,valor:n,doc_tomador:(v.doc||'').replace(/\D/g,'')||null});abertos.delete('n'+id);await pronto('Nota registrada.')}
+  if(k==='nota'){const n=num(v.valor);if(n==null)throw Error('Informe o valor da nota');if(V)await rpc('registrar_nota',{p_ficha:id,p_numero:v.numero.trim(),p_data:v.data,p_valor:n,p_doc:(v.doc||'').replace(/\D/g,'')||null});else await gravar('notas_servico',{ficha_id:id,numero:v.numero.trim(),emitida_em:v.data,valor:n,doc_tomador:(v.doc||'').replace(/\D/g,'')||null});abertos.delete('n'+id);await pronto('Nota registrada.')}
 }));
 async function aoClicar(e){
   const go=e.target.closest('[data-go]');
